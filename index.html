@@ -1,0 +1,526 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Video → Game — Frontier</title>
+<meta name="description" content="31 original Three.js games rebuilt from 10–15 second generated videos: 1,013 fal calls, 594 images, 194 3D models, 290 sounds, about $6 per game." />
+<meta name="theme-color" content="#f4f2ed" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23f4f2ed%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%232b36ff%22/%3E%3C/svg%3E" />
+<script>if (location.search.indexOf("embed=1") >= 0) document.documentElement.classList.add("embed");</script>
+<style>
+      :root {
+        --paper: #f4f2ed;
+        --ink: #1b1a17;
+        --muted: #716d64;
+        --hair: #d8d4ca;
+        --accent: #b5452d;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        --sans: "Helvetica Neue", Arial, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+      a { color: inherit; }
+      .page { max-width: 1480px; margin: 0 auto; padding: 0 34px 64px; }
+      .mast { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 27px 0 19px; border-bottom: 1px solid var(--hair); }
+      .brand { display: flex; align-items: center; gap: 10px; font-size: 15px; letter-spacing: -.2px; }
+      .brand i { display: block; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 12%, transparent); }
+      .mast nav { display: flex; align-items: center; gap: 24px; font-family: var(--mono); font-size: 10px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+      .mast nav a { text-decoration: none; padding-bottom: 3px; border-bottom: 1px solid transparent; }
+      .mast nav a:hover { color: var(--ink); border-color: var(--ink); }
+      .hero { padding: 80px 0 48px; border-bottom: 1px solid var(--ink); }
+      .eyebrow { margin: 0; font-family: var(--mono); font-size: 10px; line-height: 1.6; letter-spacing: 1.25px; text-transform: uppercase; color: var(--muted); }
+      .hero h1 { margin: 24px 0 22px; font-size: clamp(58px, 9.2vw, 136px); line-height: .87; letter-spacing: -.062em; font-weight: 400; max-width: 10ch; }
+      .hero h1 em { color: var(--accent); font-style: normal; }
+      .hero .lead { max-width: 62ch; margin: 0; font-size: 15px; line-height: 1.75; color: #55534b; }
+      .hero .lead b { color: var(--ink); font-weight: 500; }
+      .stats { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 27px; }
+      .stats span { display: inline-flex; align-items: center; gap: 7px; padding: 7px 10px; border: 1px solid var(--hair); border-radius: 999px; font-family: var(--mono); font-size: 9.5px; letter-spacing: .35px; color: var(--muted); background: rgba(255,255,255,.32); }
+      .stats b { color: var(--ink); font-weight: 500; }
+      .filters { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin: 38px 0 0; }
+      .search { flex: 1 1 280px; max-width: 420px; }
+      .search input { width: 100%; border: 1px solid var(--hair); border-radius: 999px; background: rgba(255,255,255,.35); padding: 11px 16px; font-family: var(--mono); font-size: 10px; letter-spacing: .3px; color: var(--ink); outline: none; }
+      .search input:focus { border-color: var(--ink); background: #fff; }
+      .filter-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+      .filter-buttons button { border: 1px solid var(--hair); background: transparent; border-radius: 999px; padding: 9px 12px; font-family: var(--mono); font-size: 9px; letter-spacing: .45px; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+      .filter-buttons button:hover, .filter-buttons button.on { border-color: var(--ink); color: var(--ink); background: rgba(255,255,255,.44); }
+      .count { margin-left: auto; font-family: var(--mono); font-size: 9px; color: var(--muted); letter-spacing: .4px; text-transform: uppercase; }
+      .catalogue { padding-top: 34px; }
+      .grid { display: grid; gap: 25px; }
+      .piece { display: block; text-decoration: none; min-width: 0; }
+      .piece figure { position: relative; overflow: hidden; margin: 0; border-radius: 18px; background: #111; box-shadow: 0 0 0 1px rgba(20,20,22,.07), 0 24px 38px -32px rgba(40,34,20,.6); }
+      .piece figure img, .piece figure video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .piece figure img { transition: transform .55s cubic-bezier(.2,.8,.2,1), filter .55s; }
+      .piece:hover figure img { transform: scale(1.035); filter: saturate(1.08) contrast(1.03); }
+      .piece figure video { opacity: 0; transition: opacity .35s; pointer-events: none; z-index: 1; }
+      .piece .no { position: absolute; top: 12px; left: 13px; z-index: 2; font-family: var(--mono); font-size: 10px; letter-spacing: .7px; color: rgba(255,255,255,.92); text-shadow: 0 1px 12px rgba(0,0,0,.4); }
+      .piece .play { position: absolute; left: 13px; bottom: 12px; z-index: 2; padding: 6px 9px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(12,12,14,.44); color: #fff; font-family: var(--mono); font-size: 8.5px; letter-spacing: .55px; text-transform: uppercase; backdrop-filter: blur(8px); }
+      .piece .copy { padding: 13px 2px 0; }
+      .piece .line { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+      .piece h2 { margin: 0; font-size: 26px; line-height: 1.04; letter-spacing: -.035em; font-weight: 400; }
+      .piece .line span { flex: none; font-family: var(--mono); font-size: 8.5px; letter-spacing: .3px; color: var(--muted); text-transform: uppercase; }
+      .piece p { margin: 8px 0 0; font-size: 12px; line-height: 1.58; color: #67635a; max-width: 48ch; }
+      .piece .tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+      .piece .tags span { padding: 4px 7px; border: 1px solid var(--hair); border-radius: 999px; font-family: var(--mono); font-size: 8px; letter-spacing: .3px; color: var(--muted); text-transform: uppercase; }
+      .foot { display: flex; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--hair); font-family: var(--mono); font-size: 9.5px; line-height: 1.7; letter-spacing: .3px; color: var(--muted); }
+      .foot a { text-decoration: none; border-bottom: 1px solid var(--hair); }
+      .foot a:hover { border-color: var(--ink); color: var(--ink); }
+      html.embed .mast, html.embed .hero .lead, html.embed .hero .stats, html.embed .filters, html.embed .foot { display: none; }
+      html.embed .page { padding: 0 18px 24px; }
+      html.embed .hero { padding: 24px 0 16px; border-bottom: 0; }
+      html.embed .hero h1 { margin: 10px 0 0; font-size: 42px; letter-spacing: -.05em; }
+      html.embed .hero .eyebrow { font-size: 8px; }
+      html.embed .catalogue { padding-top: 0; }
+      html.embed .grid > .piece:nth-child(n+4) { display: none; }
+      @media (max-width: 980px) {
+        .page { padding: 0 20px 44px; }
+        .hero { padding-top: 54px; }
+        .hero h1 { font-size: clamp(50px, 12vw, 96px); }
+        .mast nav { gap: 13px; }
+        .mast nav a:nth-child(1) { display: none; }
+      }
+
+:root { --accent: #2b36ff; }
+
+      .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .piece figure { aspect-ratio: 32 / 9; }
+      .piece .copy { padding-top: 15px; }
+      .piece h2 { font-size: 29px; }
+      .piece p { max-width: 62ch; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+      .filters { margin-top: 32px; }
+      @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+      @media (max-width: 620px) { .piece h2 { font-size: 23px; } .piece figure { aspect-ratio: 32 / 9; } }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="mast">
+    <div class="brand"><i></i>Frontier</div>
+    <nav><a href="https://bear20252026.github.io/frontier-atlas/">Atlas</a><a href="https://bear20252026.github.io/nodevember/">Nodevember</a><a href="https://github.com/bear20252026/video-to-game">GitHub ↗</a></nav>
+  </header>
+  <main>
+    <section class="hero">
+      <p class="eyebrow">Room 08 · Video to Game · 31 playable studies</p>
+      <h1>Watch it.<br /><em>Then play it.</em></h1>
+      <p class="lead">Thirty-one original games, every one rebuilt from a 10–15 second video generated with MiniMax H3 Max on fal. The video is the design document; the game is a single <b>index.html</b> with Three.js and nothing else.</p>
+      <div class="stats"><span><b>31</b> games</span><span><b>1,013</b> fal calls</span><span><b>594</b> images</span><span><b>194</b> 3D models</span><span><b>290</b> sounds</span><span><b>$202</b> total</span></div>
+    </section>
+        <section class="catalogue" id="catalogue">
+      <div class="filters">
+        <label class="search"><input id="q" type="search" placeholder="Search the 31 games…" autocomplete="off" /></label>
+        <div class="filter-buttons" id="modes">
+          <button class="on" data-mode="all">All</button>
+          <button data-mode="Solo">Solo</button>
+          <button data-mode="2P co-op">2P co-op</button>
+          <button data-mode="4P co-op">4P co-op</button>
+        </div>
+        <span class="count" id="count">31 games</span>
+      </div>
+      <div class="grid" id="games">
+        <a class="piece game" href="gallery/skyfarer/game/index.html" data-tags="Solo" data-text="skyfarer courier boy running and gliding between giant flying whales above the clouds. solo">
+          <figure>
+            <img src="gallery/skyfarer/poster.gif" alt="Skyfarer — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">01</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Skyfarer</h2><span>Solo</span></div>
+            <p>Courier boy running and gliding between giant flying whales above the clouds.</p>
+            <div class="tags"><span>Three.js</span><span>$8.93 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/tidebound/game/index.html" data-tags="2P co-op" data-text="tidebound two-player co-op sailing game: two sailors crew a living ship grown from pink coral. one player steers the wheel while the other pulls ropes that open sails made of giant glowing manta-ray wings; the ship surges over huge turquoise storm waves, spray and foam, lightning far away. chase camera behind the ship. 2p co-op">
+          <figure>
+            <img src="gallery/tidebound/poster.gif" alt="Tidebound — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">02</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Tidebound</h2><span>2P co-op</span></div>
+            <p>Two-player co-op sailing game: two sailors crew a living ship grown from pink coral. One player steers the wheel while the other pulls ropes that open sails made of giant glowing manta-ray wings; the ship surges over huge turquoise storm waves, spray and foam, lightning far away. Chase camera behind the ship.</p>
+            <div class="tags"><span>Three.js</span><span>$11.01 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/storm-surfer/game/index.html" data-tags="Solo" data-text="storm surfer photorealistic 3d game, cutting-edge real-time rendering quality, real-world materials: a surfer on a glowing hoverboard rides a huge stormy ocean wave at dusk, lightning flashing, he carves up the wave face and launches through the spray. low chase camera. solo">
+          <figure>
+            <img src="gallery/storm-surfer/poster.gif" alt="Storm Surfer — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">03</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Storm Surfer</h2><span>Solo</span></div>
+            <p>Photorealistic 3D game, cutting-edge real-time rendering quality, real-world materials: a surfer on a glowing hoverboard rides a huge stormy ocean wave at dusk, lightning flashing, he carves up the wave face and launches through the spray. Low chase camera.</p>
+            <div class="tags"><span>Three.js</span><span>$4.38 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/skyhook-rescue/game/index.html" data-tags="2P co-op" data-text="skyhook rescue two-player co-op rescue game during a thunderstorm: two small airships linked by a long cable fly together between floating rock islands, swinging a rescue basket to lift stranded villagers and their goats, then racing to a lighthouse harbor as the storm grows; rain, wind-whipped clouds, lightning, rich painted textures. chase camera following both airships. 2p co-op">
+          <figure>
+            <img src="gallery/skyhook-rescue/poster.gif" alt="Skyhook Rescue — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">04</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Skyhook Rescue</h2><span>2P co-op</span></div>
+            <p>Two-player co-op rescue game during a thunderstorm: two small airships linked by a long cable fly together between floating rock islands, swinging a rescue basket to lift stranded villagers and their goats, then racing to a lighthouse harbor as the storm grows; rain, wind-whipped clouds, lightning, rich painted textures. Chase camera following both airships.</p>
+            <div class="tags"><span>Three.js</span><span>$10.43 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/paper-dragon/game/index.html" data-tags="Solo" data-text="paper dragon a girl rides a long red paper dragon kite through an autumn canyon, the dragon's paper body rippling as it dives under stone arches and rises over golden trees. solo">
+          <figure>
+            <img src="gallery/paper-dragon/poster.gif" alt="Paper Dragon — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">05</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Paper Dragon</h2><span>Solo</span></div>
+            <p>A girl rides a long red paper dragon kite through an autumn canyon, the dragon's paper body rippling as it dives under stone arches and rises over golden trees.</p>
+            <div class="tags"><span>Three.js</span><span>$0.79 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/bubble-balloon/game/index.html" data-tags="Solo" data-text="bubble balloon a child floats inside a giant soap bubble over a sunny seaside village, steering it by leaning, bouncing gently off rooftops and chimneys while seagulls follow. solo">
+          <figure>
+            <img src="gallery/bubble-balloon/poster.gif" alt="Bubble Balloon — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">06</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Bubble Balloon</h2><span>Solo</span></div>
+            <p>A child floats inside a giant soap bubble over a sunny seaside village, steering it by leaning, bouncing gently off rooftops and chimneys while seagulls follow.</p>
+            <div class="tags"><span>Three.js</span><span>$2.18 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/kite-rider/game/index.html" data-tags="Solo" data-text="kite rider watercolor-shaded 3d game: a girl stands on a giant kite, surfing the wind high above rice terraces, leaning to steer between tall wind turbines and diving to skim a lake surface. chase camera. solo">
+          <figure>
+            <img src="gallery/kite-rider/poster.gif" alt="Kite Rider — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">07</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Kite Rider</h2><span>Solo</span></div>
+            <p>Watercolor-shaded 3D game: a girl stands on a giant kite, surfing the wind high above rice terraces, leaning to steer between tall wind turbines and diving to skim a lake surface. Chase camera.</p>
+            <div class="tags"><span>Three.js</span><span>$4.09 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/aurora-skiff/game/index.html" data-tags="Solo" data-text="aurora skiff a nomad steers a small sand skiff with a cloth sail across glowing blue dunes at night, catching the wind under a sky full of green and violet auroras. solo">
+          <figure>
+            <img src="gallery/aurora-skiff/poster.gif" alt="Aurora Skiff — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">08</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Aurora Skiff</h2><span>Solo</span></div>
+            <p>A nomad steers a small sand skiff with a cloth sail across glowing blue dunes at night, catching the wind under a sky full of green and violet auroras.</p>
+            <div class="tags"><span>Three.js</span><span>$2.79 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/glass-greenhouse/game/index.html" data-tags="Solo" data-text="glass greenhouse a tiny robot gardener tends a greenhouse inside a floating glass sphere above the clouds; it opens glass panes to let beams of sunlight in, and wherever the light falls flowers grow into stairs it climbs. solo">
+          <figure>
+            <img src="gallery/glass-greenhouse/poster.gif" alt="Glass Greenhouse — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">09</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Glass Greenhouse</h2><span>Solo</span></div>
+            <p>A tiny robot gardener tends a greenhouse inside a floating glass sphere above the clouds; it opens glass panes to let beams of sunlight in, and wherever the light falls flowers grow into stairs it climbs.</p>
+            <div class="tags"><span>Three.js</span><span>$2.34 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/bell-tower/game/index.html" data-tags="Solo" data-text="bell tower a bell-ringer swings on long ropes inside a giant pastel bell tower; each bell she rings sends a wave of color rolling across the sky outside the arches. solo">
+          <figure>
+            <img src="gallery/bell-tower/poster.gif" alt="Bell Tower — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">10</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Bell Tower</h2><span>Solo</span></div>
+            <p>A bell-ringer swings on long ropes inside a giant pastel bell tower; each bell she rings sends a wave of color rolling across the sky outside the arches.</p>
+            <div class="tags"><span>Three.js</span><span>$7.27 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/fog-shepherd/game/index.html" data-tags="Solo" data-text="fog shepherd a cloaked figure with a lantern guides a herd of glowing white deer through a monochrome foggy forest; only the circle of lantern light has color. solo">
+          <figure>
+            <img src="gallery/fog-shepherd/poster.gif" alt="Fog Shepherd — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">11</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Fog Shepherd</h2><span>Solo</span></div>
+            <p>A cloaked figure with a lantern guides a herd of glowing white deer through a monochrome foggy forest; only the circle of lantern light has color.</p>
+            <div class="tags"><span>Three.js</span><span>$5.04 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/paper-moon-stairs/game/index.html" data-tags="Solo" data-text="paper moon stairs a girl in a long white dress climbs a staircase of drifting paper lanterns into a pastel night sky; each lantern she touches rises and becomes a star. solo">
+          <figure>
+            <img src="gallery/paper-moon-stairs/poster.gif" alt="Paper Moon Stairs — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">12</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Paper Moon Stairs</h2><span>Solo</span></div>
+            <p>A girl in a long white dress climbs a staircase of drifting paper lanterns into a pastel night sky; each lantern she touches rises and becomes a star.</p>
+            <div class="tags"><span>Three.js</span><span>$6.13 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/whale-song/game/index.html" data-tags="Solo" data-text="whale song a diver in a red scarf swims beside a giant translucent ghost whale through a deep blue gradient ocean; the whale's song draws glowing lines in the water that she glides along. solo">
+          <figure>
+            <img src="gallery/whale-song/poster.gif" alt="Whale Song — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">13</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Whale Song</h2><span>Solo</span></div>
+            <p>A diver in a red scarf swims beside a giant translucent ghost whale through a deep blue gradient ocean; the whale's song draws glowing lines in the water that she glides along.</p>
+            <div class="tags"><span>Three.js</span><span>$5.45 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/sky-library/game/index.html" data-tags="Solo" data-text="sky library a girl swims through warm air between towering floating bookshelves; loose pages flutter like birds and she rides a flock of pages upward. solo">
+          <figure>
+            <img src="gallery/sky-library/poster.gif" alt="Sky Library — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">14</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Sky Library</h2><span>Solo</span></div>
+            <p>A girl swims through warm air between towering floating bookshelves; loose pages flutter like birds and she rides a flock of pages upward.</p>
+            <div class="tags"><span>Three.js</span><span>$5.75 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/kintsugi-mountain/game/index.html" data-tags="Solo" data-text="kintsugi mountain a small monk walks up a black-and-white ink-wash mountain; every footstep blooms gold leaf, and golden kintsugi lines spread through the cracked rocks, healing them as he climbs. solo">
+          <figure>
+            <img src="gallery/kintsugi-mountain/poster.gif" alt="Kintsugi Mountain — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">15</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Kintsugi Mountain</h2><span>Solo</span></div>
+            <p>A small monk walks up a black-and-white ink-wash mountain; every footstep blooms gold leaf, and golden kintsugi lines spread through the cracked rocks, healing them as he climbs.</p>
+            <div class="tags"><span>Three.js</span><span>$8.60 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/space-mower/game/index.html" data-tags="Solo" data-text="space mower bright stylized 3d game on a tiny round green asteroid: an astronaut drives a little lawn mower around the asteroid, mowing shapes into the grass while small meteors fall and leave craters to avoid. camera above the curved surface. solo">
+          <figure>
+            <img src="gallery/space-mower/poster.gif" alt="Space Mower — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">16</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Space Mower</h2><span>Solo</span></div>
+            <p>Bright stylized 3D game on a tiny round green asteroid: an astronaut drives a little lawn mower around the asteroid, mowing shapes into the grass while small meteors fall and leave craters to avoid. Camera above the curved surface.</p>
+            <div class="tags"><span>Three.js</span><span>$8.25 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/ember-path/game/index.html" data-tags="Solo" data-text="ember path a girl carrying a small glowing ember walks through a charcoal-drawn burnt forest; the ember redraws the trees in vivid green and orange color as she passes. solo">
+          <figure>
+            <img src="gallery/ember-path/poster.gif" alt="Ember Path — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">17</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Ember Path</h2><span>Solo</span></div>
+            <p>A girl carrying a small glowing ember walks through a charcoal-drawn burnt forest; the ember redraws the trees in vivid green and orange color as she passes.</p>
+            <div class="tags"><span>Three.js</span><span>$10.03 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/clockwork-heist/game/index.html" data-tags="4P co-op" data-text="clockwork heist four-player co-op heist game inside a colossal clock tower: four small thieves in red, blue, yellow and green cloaks time their jumps across giant rotating brass gears and swinging pendulums, one holds a lever so the others can pass, polished brass, oiled wood and dusty light beams. wide side-on 3d camera showing all four players. 4p co-op">
+          <figure>
+            <img src="gallery/clockwork-heist/poster.gif" alt="Clockwork Heist — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">18</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Clockwork Heist</h2><span>4P co-op</span></div>
+            <p>Four-player co-op heist game inside a colossal clock tower: four small thieves in red, blue, yellow and green cloaks time their jumps across giant rotating brass gears and swinging pendulums, one holds a lever so the others can pass, polished brass, oiled wood and dusty light beams. Wide side-on 3D camera showing all four players.</p>
+            <div class="tags"><span>Three.js</span><span>$9.03 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/starlight-train/game/index.html" data-tags="Solo" data-text="starlight train a little spirit in a white cloak rides on the roof of a night train crossing snowy mountains, jumping from wagon to wagon to catch falling stars that light the windows below. solo">
+          <figure>
+            <img src="gallery/starlight-train/poster.gif" alt="Starlight Train — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">19</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Starlight Train</h2><span>Solo</span></div>
+            <p>A little spirit in a white cloak rides on the roof of a night train crossing snowy mountains, jumping from wagon to wagon to catch falling stars that light the windows below.</p>
+            <div class="tags"><span>Three.js</span><span>$2.48 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/dune-surfer/game/index.html" data-tags="Solo" data-text="dune surfer low-poly desert 3d game at sunset, flat-shaded orange and purple dunes rolling like ocean waves: a hooded sand surfer on a board rides down the dunes, launches off a crest, spins in the air and lands on the next dune. chase camera. solo">
+          <figure>
+            <img src="gallery/dune-surfer/poster.gif" alt="Dune Surfer — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">20</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Dune Surfer</h2><span>Solo</span></div>
+            <p>Low-poly desert 3D game at sunset, flat-shaded orange and purple dunes rolling like ocean waves: a hooded sand surfer on a board rides down the dunes, launches off a crest, spins in the air and lands on the next dune. Chase camera.</p>
+            <div class="tags"><span>Three.js</span><span>$8.10 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/autumn-wind/game/index.html" data-tags="Solo" data-text="autumn wind a child in a cloak of orange leaves surfs the wind over golden hills with a swirling swarm of leaves, painted in bold brush strokes. solo">
+          <figure>
+            <img src="gallery/autumn-wind/poster.gif" alt="Autumn Wind — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">21</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Autumn Wind</h2><span>Solo</span></div>
+            <p>A child in a cloak of orange leaves surfs the wind over golden hills with a swirling swarm of leaves, painted in bold brush strokes.</p>
+            <div class="tags"><span>Three.js</span><span>$10.20 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/stained-glass/game/index.html" data-tags="Solo" data-text="stained glass a tiny cloaked figure crosses a vast empty cathedral; sunlight through stained glass windows casts colored shapes on the floor, and only the colored light holds her weight as she leaps from color to color. solo">
+          <figure>
+            <img src="gallery/stained-glass/poster.gif" alt="Stained Glass — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">22</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Stained Glass</h2><span>Solo</span></div>
+            <p>A tiny cloaked figure crosses a vast empty cathedral; sunlight through stained glass windows casts colored shapes on the floor, and only the colored light holds her weight as she leaps from color to color.</p>
+            <div class="tags"><span>Three.js</span><span>$8.67 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/deep-lights/game/index.html" data-tags="Solo" data-text="deep lights bioluminescent deep-sea 3d game, dark navy water, simple glowing shapes: a small yellow submarine touches sleeping jellyfish with its light, each one lights up and becomes a glowing lamp revealing the path deeper into a dark trench. chase camera behind the submarine. solo">
+          <figure>
+            <img src="gallery/deep-lights/poster.gif" alt="Deep Lights — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">23</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Deep Lights</h2><span>Solo</span></div>
+            <p>Bioluminescent deep-sea 3D game, dark navy water, simple glowing shapes: a small yellow submarine touches sleeping jellyfish with its light, each one lights up and becomes a glowing lamp revealing the path deeper into a dark trench. Chase camera behind the submarine.</p>
+            <div class="tags"><span>Three.js</span><span>$4.66 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/snow-globe/game/index.html" data-tags="Solo" data-text="snow globe a tiny figure lives inside a snow globe; the whole world slowly turns upside down, the snow falls upward and she walks along the curved glass sky. solo">
+          <figure>
+            <img src="gallery/snow-globe/poster.gif" alt="Snow Globe — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">24</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Snow Globe</h2><span>Solo</span></div>
+            <p>A tiny figure lives inside a snow globe; the whole world slowly turns upside down, the snow falls upward and she walks along the curved glass sky.</p>
+            <div class="tags"><span>Three.js</span><span>$6.15 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/sunflower-silhouette/game/index.html" data-tags="Solo" data-text="sunflower silhouette a small silhouette child runs through a field of giant sunflowers at golden hour, jumping across huge petals and leaves, two-tone minimal palette of gold and deep indigo. solo">
+          <figure>
+            <img src="gallery/sunflower-silhouette/poster.gif" alt="Sunflower Silhouette — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">25</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Sunflower Silhouette</h2><span>Solo</span></div>
+            <p>A small silhouette child runs through a field of giant sunflowers at golden hour, jumping across huge petals and leaves, two-tone minimal palette of gold and deep indigo.</p>
+            <div class="tags"><span>Three.js</span><span>$4.68 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/rust-bloom/game/index.html" data-tags="Solo" data-text="rust bloom a small grey robot wanders a colorless ruined city with a watering can; wherever it pours, rust turns into flowers and watercolor color washes outward across the walls. solo">
+          <figure>
+            <img src="gallery/rust-bloom/poster.gif" alt="Rust Bloom — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">26</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Rust Bloom</h2><span>Solo</span></div>
+            <p>A small grey robot wanders a colorless ruined city with a watering can; wherever it pours, rust turns into flowers and watercolor color washes outward across the walls.</p>
+            <div class="tags"><span>Three.js</span><span>$8.45 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/ink-fox/game/index.html" data-tags="Solo" data-text="ink fox monochrome ink-wash 3d game, black ink on white rice paper with a single red accent: a small white fox spirit with a red scarf runs and jumps along thick brush strokes that are painted in the air ahead of it as platforms, ink splashes on each landing. side-on 3d camera. solo">
+          <figure>
+            <img src="gallery/ink-fox/poster.gif" alt="Ink Fox — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">27</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Ink Fox</h2><span>Solo</span></div>
+            <p>Monochrome ink-wash 3D game, black ink on white rice paper with a single red accent: a small white fox spirit with a red scarf runs and jumps along thick brush strokes that are painted in the air ahead of it as platforms, ink splashes on each landing. Side-on 3D camera.</p>
+            <div class="tags"><span>Three.js</span><span>$3.14 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/mirror-sea/game/index.html" data-tags="Solo" data-text="mirror sea a boy walks barefoot across an endless mirror-calm sea at dawn; each step sends ripples that reveal faint watercolor memories of a house and a dog beneath the surface. solo">
+          <figure>
+            <img src="gallery/mirror-sea/poster.gif" alt="Mirror Sea — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">28</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Mirror Sea</h2><span>Solo</span></div>
+            <p>A boy walks barefoot across an endless mirror-calm sea at dawn; each step sends ripples that reveal faint watercolor memories of a house and a dog beneath the surface.</p>
+            <div class="tags"><span>Three.js</span><span>$10.02 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/cloud-shepherd/game/index.html" data-tags="Solo" data-text="cloud shepherd soft pastel 3d game: a shepherd with a long crook herds fluffy little clouds like sheep across a blue sky meadow, pushing them together so they merge into a rain cloud that waters a dry floating field. third-person camera. solo">
+          <figure>
+            <img src="gallery/cloud-shepherd/poster.gif" alt="Cloud Shepherd — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">29</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Cloud Shepherd</h2><span>Solo</span></div>
+            <p>Soft pastel 3D game: a shepherd with a long crook herds fluffy little clouds like sheep across a blue sky meadow, pushing them together so they merge into a rain cloud that waters a dry floating field. Third-person camera.</p>
+            <div class="tags"><span>Three.js</span><span>$4.27 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/train-painter/game/index.html" data-tags="Solo" data-text="train painter bright cartoon 3d game: a tiny steam train lays its own rail tracks in front of it as it moves, the player curves the new track left and right across green hills to reach a station on a hill. high chase camera. solo">
+          <figure>
+            <img src="gallery/train-painter/poster.gif" alt="Train Painter — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">30</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Train Painter</h2><span>Solo</span></div>
+            <p>Bright cartoon 3D game: a tiny steam train lays its own rail tracks in front of it as it moves, the player curves the new track left and right across green hills to reach a station on a hill. High chase camera.</p>
+            <div class="tags"><span>Three.js</span><span>$15.48 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+        <a class="piece game" href="gallery/hourglass/game/index.html" data-tags="Solo" data-text="hourglass a tiny wanderer walks inside a giant glass hourglass; golden sand pours from above and piles into dunes that become her path upward toward the neck of the glass. solo">
+          <figure>
+            <img src="gallery/hourglass/poster.gif" alt="Hourglass — generated video and game side by side" loading="lazy" decoding="async" />
+            <span class="no">31</span>
+            <span class="play">Play ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Hourglass</h2><span>Solo</span></div>
+            <p>A tiny wanderer walks inside a giant glass hourglass; golden sand pours from above and piles into dunes that become her path upward toward the neck of the glass.</p>
+            <div class="tags"><span>Three.js</span><span>$3.22 build</span><span>Video → Game</span></div>
+          </div>
+        </a>
+      </div>
+    </section>
+    <script>
+      (() => {
+        const cards = [...document.querySelectorAll('#games .piece')];
+        const q = document.getElementById('q');
+        const buttons = [...document.querySelectorAll('#modes button')];
+        const count = document.getElementById('count');
+        let mode = 'all';
+        const apply = () => {
+          const term = (q.value || '').trim().toLowerCase();
+          let shown = 0;
+          for (const card of cards) {
+            const okMode = mode === 'all' || card.dataset.tags === mode;
+            const okText = !term || (card.dataset.text || '').includes(term);
+            const ok = okMode && okText;
+            card.style.display = ok ? '' : 'none';
+            if (ok) shown++;
+          }
+          count.textContent = shown + (shown === 1 ? ' game' : ' games');
+        };
+        q.addEventListener('input', apply);
+        for (const b of buttons) b.addEventListener('click', () => {
+          mode = b.dataset.mode;
+          buttons.forEach((x) => x.classList.toggle('on', x === b));
+          apply();
+        });
+      })();
+    </script>
+  </main>
+  <footer class="foot"><span>Video → Game · 31 playable studies · built by bear20252026</span><span><a href="https://bear20252026.github.io/frontier-atlas/">Atlas</a> · <a href="https://github.com/bear20252026/video-to-game">Source repository ↗</a></span></footer>
+</div>
+</body>
+</html>
