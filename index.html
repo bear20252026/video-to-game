@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Video → Game — Frontier</title>
-<meta name="description" content="31 original Three.js games rebuilt from 10–15 second generated videos: 1,013 fal calls, 594 images, 194 3D models, 290 sounds, about $6 per game." />
+<meta name="description" content="31 original Three.js games rebuilt from generated videos, plus one guest interactive film inspired by Howl's Moving Castle." />
 <meta name="theme-color" content="#f4f2ed" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23f4f2ed%22/%3E%3Ccircle cx=%2216%22 cy=%2216%22 r=%225%22 fill=%22%232b36ff%22/%3E%3C/svg%3E" />
 <script>if (location.search.indexOf("embed=1") >= 0) document.documentElement.classList.add("embed");</script>
@@ -53,6 +53,7 @@
       .piece figure img, .piece figure video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
       .piece figure img { transition: transform .55s cubic-bezier(.2,.8,.2,1), filter .55s; }
       .piece:hover figure img { transform: scale(1.035); filter: saturate(1.08) contrast(1.03); }
+      .piece.film figure img { object-fit: contain; background: #111; }
       .piece figure video { opacity: 0; transition: opacity .35s; pointer-events: none; z-index: 1; }
       .piece .no { position: absolute; top: 12px; left: 13px; z-index: 2; font-family: var(--mono); font-size: 10px; letter-spacing: .7px; color: rgba(255,255,255,.92); text-shadow: 0 1px 12px rgba(0,0,0,.4); }
       .piece .play { position: absolute; left: 13px; bottom: 12px; z-index: 2; padding: 6px 9px; border: 1px solid rgba(255,255,255,.28); border-radius: 999px; background: rgba(12,12,14,.44); color: #fff; font-family: var(--mono); font-size: 8.5px; letter-spacing: .55px; text-transform: uppercase; backdrop-filter: blur(8px); }
@@ -101,21 +102,22 @@
   </header>
   <main>
     <section class="hero">
-      <p class="eyebrow">Room 08 · Video to Game · 31 playable studies</p>
+      <p class="eyebrow">Room 08 · Video to Game · 31 games + 1 interactive film</p>
       <h1>Watch it.<br /><em>Then play it.</em></h1>
-      <p class="lead">Thirty-one original games, every one rebuilt from a 10–15 second video generated with MiniMax H3 Max on fal. The video is the design document; the game is a single <b>index.html</b> with Three.js and nothing else.</p>
-      <div class="stats"><span><b>31</b> games</span><span><b>1,013</b> fal calls</span><span><b>594</b> images</span><span><b>194</b> 3D models</span><span><b>290</b> sounds</span><span><b>$202</b> total</span></div>
+      <p class="lead">Thirty-one original games, every one rebuilt from a 10–15 second video generated with MiniMax H3 Max on fal. The video is the design document; the game is a single <b>index.html</b> with Three.js and nothing else. A guest interactive film, <i>Where the Wind Takes Us</i>, joins them as a fan study inspired by <i>Howl's Moving Castle</i>.</p>
+      <div class="stats"><span><b>31</b> games</span><span><b>1</b> film</span><span><b>1,013</b> fal calls</span><span><b>594</b> images</span><span><b>194</b> 3D models</span><span><b>290</b> sounds</span><span><b>$202</b> total</span></div>
     </section>
         <section class="catalogue" id="catalogue">
       <div class="filters">
-        <label class="search"><input id="q" type="search" placeholder="Search the 31 games…" autocomplete="off" /></label>
+        <label class="search"><input id="q" type="search" placeholder="Search the 31 games + film…" autocomplete="off" /></label>
         <div class="filter-buttons" id="modes">
           <button class="on" data-mode="all">All</button>
           <button data-mode="Solo">Solo</button>
           <button data-mode="2P co-op">2P co-op</button>
           <button data-mode="4P co-op">4P co-op</button>
+          <button data-mode="Interactive">Interactive</button>
         </div>
-        <span class="count" id="count">31 games</span>
+        <span class="count" id="count">32 works</span>
       </div>
       <div class="grid" id="games">
         <a class="piece game" href="gallery/skyfarer/game/index.html" data-tags="Solo" data-text="skyfarer courier boy running and gliding between giant flying whales above the clouds. solo">
@@ -490,6 +492,18 @@
             <div class="tags"><span>Three.js</span><span>$3.22 build</span><span>Video → Game</span></div>
           </div>
         </a>
+        <a class="piece film" href="gallery/howls-moving-castle/game/index.html" data-tags="Interactive" data-text="where the wind takes us howl moving castle interactive film cinematic procedural 3d journey three.js blender fan study">
+          <figure>
+            <img src="gallery/howls-moving-castle/poster.gif" alt="Where the Wind Takes Us — Howl's Moving Castle interactive film" loading="lazy" decoding="async" />
+            <span class="no">32</span>
+            <span class="play">Enter ↗</span>
+          </figure>
+          <div class="copy">
+            <div class="line"><h2>Where the Wind Takes Us</h2><span>Interactive film</span></div>
+            <p>A cinematic, procedural 3D journey through the world of <i>Howl's Moving Castle</i>, with a 60-second director's cut and free-look mode.</p>
+            <div class="tags"><span>Three.js</span><span>60s film</span><span>Fan study</span></div>
+          </div>
+        </a>
       </div>
     </section>
     <script>
@@ -509,7 +523,7 @@
             card.style.display = ok ? '' : 'none';
             if (ok) shown++;
           }
-          count.textContent = shown + (shown === 1 ? ' game' : ' games');
+          count.textContent = shown + (shown === 1 ? ' work' : ' works');
         };
         q.addEventListener('input', apply);
         for (const b of buttons) b.addEventListener('click', () => {
@@ -520,7 +534,7 @@
       })();
     </script>
   </main>
-  <footer class="foot"><span>Video → Game · 31 playable studies · built by bear20252026</span><span><a href="https://bear20252026.github.io/frontier-atlas/">Atlas</a> · <a href="https://github.com/bear20252026/video-to-game">Source repository ↗</a></span></footer>
+  <footer class="foot"><span>Video → Game · 32 works · 31 games + 1 interactive film · built by bear20252026</span><span><a href="https://bear20252026.github.io/frontier-atlas/">Atlas</a> · <a href="https://github.com/bear20252026/video-to-game">Source repository ↗</a></span></footer>
 </div>
 </body>
 </html>

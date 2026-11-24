@@ -5,7 +5,9 @@ A video model designs the game (its look, camera and one memorable mechanic); th
 frame, generates every image, 3D model and sound with fal to match it, writes the game in Three.js, then plays it
 with the keyboard and films its best seconds as proof. It works with Claude Code, Codex, Cursor, Gemini and others.
 
-**Play the 31 games:** [fal-video-to-game.vercel.app](https://fal-video-to-game.vercel.app)
+**Play the gallery:** [bear20252026.github.io/video-to-game](https://bear20252026.github.io/video-to-game/)
+
+> **Fork note:** this fork adds one guest interactive film, [Where the Wind Takes Us](gallery/howls-moving-castle/README.md), inspired by *Howl's Moving Castle*. It is not one of the 31 fal-generated games and is labeled as a fan study.
 
 ![Video to Game: the generated video shrinks, the code and the fal assets come in, the game appears](gallery/hero.gif)
 
@@ -118,6 +120,17 @@ gallery/<game>/            poster.gif, README.md (prompt, controls, fal calls, c
 prompts/                   gameplay video prompts
 examples/plays/            real playtest scenarios from the gallery
 ```
+
+## Guest interactive film
+
+**Where the Wind Takes Us** is a 60-second procedural 3D journey through flower fields, gate towns and the moving castle, built with Three.js r170 and Blender / Cycles. It is a standalone offline HTML by **N1n3VASthR33H**, inspired by Diana Wynne Jones' novel and Hayao Miyazaki's *Howl's Moving Castle*.
+
+- Play: [gallery/howls-moving-castle/game/index.html](gallery/howls-moving-castle/game/index.html)
+- Entry notes and controls: [gallery/howls-moving-castle/README.md](gallery/howls-moving-castle/README.md)
+- Source: [bear20252026/howls-moving-castle](https://github.com/bear20252026/howls-moving-castle)
+- Credits and third-party notices: [gallery/howls-moving-castle/THIRD_PARTY_NOTICES.md](gallery/howls-moving-castle/THIRD_PARTY_NOTICES.md)
+
+This guest film is a fan study with existing-IP inspiration. It is not covered by this repository's MIT license.
 
 ## Credits
 
