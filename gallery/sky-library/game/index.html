@@ -12,7 +12,7 @@
     font-family:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
     -webkit-user-select:none; user-select:none; touch-action:none; }
   #c { position:fixed; inset:0; width:100%; height:100%; display:block; outline:none; }
-  #paper { position:fixed; inset:0; pointer-events:none; background-image:url(assets/paper.jpg); background-size:640px;
+  #paper { position:fixed; inset:0; pointer-events:none; background-image:url(https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/paper.jpg); background-size:640px;
     mix-blend-mode:multiply; opacity:.85; }
   #grade { position:fixed; inset:0; pointer-events:none; background:#fff6d0; mix-blend-mode:multiply; opacity:.5; }
   #vignette { position:fixed; inset:0; pointer-events:none;
@@ -44,7 +44,7 @@
   #hud { position:fixed; inset:0; pointer-events:none; opacity:0; transition:opacity .8s; }
   #pages { position:absolute; left:28px; top:22px; display:flex; align-items:center; gap:12px; font-size:28px;
     color:var(--ink); text-shadow:0 0 10px rgba(255,248,226,.9); }
-  #pages i { display:block; width:22px; height:29px; background:#f3ead0 url(assets/tex_page.jpg) center/cover;
+  #pages i { display:block; width:22px; height:29px; background:#f3ead0 url(https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/tex_page.jpg) center/cover;
     box-shadow:1px 2px 0 rgba(60,35,20,.28); transform:rotate(-9deg); }
   #pages.pulse span { animation:pulse .35s ease-out; display:inline-block; }
   @keyframes pulse { 0% { transform:scale(1.35); color:#9a2a12 } 100% { transform:scale(1) } }
@@ -86,7 +86,7 @@
 </div>
 <div id="chapter" class="layer"><span></span></div>
 <div id="title" class="layer" style="opacity:0">
-  <img id="titleImg" src="assets/title.png" alt="Sky Library" onerror="this.outerHTML='<div class=&quot;fallback&quot;>Sky Library</div>'">
+  <img id="titleImg" src="https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/title.png" alt="Sky Library" onerror="this.outerHTML='<div class=&quot;fallback&quot;>Sky Library</div>'">
   <div class="hint">press space &nbsp;·&nbsp; click to fly</div>
   <div class="keys">arrows / WASD or hold the mouse to swim &nbsp;·&nbsp; space or right-click to ride the pages &nbsp;·&nbsp; M mute</div>
 </div>
@@ -585,13 +585,13 @@ const A = {};
 const COVER_SRGB = [[119, 27, 44], [59, 75, 53], [53, 57, 78], [157, 112, 45], [92, 51, 33], [75, 46, 53], [159, 71, 34], [81, 99, 91]];
 async function boot() {
   const [spines, wood, page, spread, edges, bg, blooms, garland, sky, girl, book, bell, globe, owl] = await Promise.all([
-    loadTex('assets/tex_spines.jpg'), loadTex('assets/tex_wood.jpg', { repeat: true }), loadTex('assets/tex_page.jpg', { fallback: '#efe4c8' }),
-    loadTex('assets/tex_openbook.jpg', { fallback: '#efe4c8' }), loadTex('assets/tex_edges.jpg', { repeat: true, fallback: '#ece0c2' }),
-    loadTex('assets/bg_haze.jpg', { mirror: true, fallback: '#efe6c6' }), loadTex('assets/fx_blooms.png', { fallbackAlpha: 0 }),
-    loadTex('assets/fx_garland.png', { repeat: true, fallbackAlpha: 0 }), loadTex('assets/skylight.jpg', { fallback: '#fff6dc' }),
-    loadGLB('assets/girl.glb'), loadGLB('assets/book.glb'), loadGLB('assets/bell.glb'), loadGLB('assets/globe.glb'), loadGLB('assets/owl.glb'),
-    SND.fetch([['music', 'assets/audio/music.mp3'], ['wind', 'assets/audio/wind.mp3'], ['chime', 'assets/audio/chime.mp3'], ['bell', 'assets/audio/bell.mp3'],
-      ['thud', 'assets/audio/thud.mp3'], ['whoosh', 'assets/audio/whoosh.mp3'], ['flutter', 'assets/audio/flutter.mp3'], ['swell', 'assets/audio/swell.mp3']])
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/tex_spines.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/tex_wood.jpg', { repeat: true }), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/tex_page.jpg', { fallback: '#efe4c8' }),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/tex_openbook.jpg', { fallback: '#efe4c8' }), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/tex_edges.jpg', { repeat: true, fallback: '#ece0c2' }),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/bg_haze.jpg', { mirror: true, fallback: '#efe6c6' }), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/fx_blooms.png', { fallbackAlpha: 0 }),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/fx_garland.png', { repeat: true, fallbackAlpha: 0 }), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/skylight.jpg', { fallback: '#fff6dc' }),
+    loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/girl.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/book.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/bell.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/globe.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/owl.glb'),
+    SND.fetch([['music', 'https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/audio/music.mp3'], ['wind', 'https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/audio/wind.mp3'], ['chime', 'https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/audio/chime.mp3'], ['bell', 'https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/audio/bell.mp3'],
+      ['thud', 'https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/audio/thud.mp3'], ['whoosh', 'https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/audio/whoosh.mp3'], ['flutter', 'https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/audio/flutter.mp3'], ['swell', 'https://cdn.cloudbear.cloud/v2g/gallery/sky-library/game/assets/audio/swell.mp3']])
   ]);
   Object.assign(A, { spines, wood, page, spread, edges, bg, blooms, garland, sky, girl, book, bell, globe, owl });
   garland.wrapT = THREE.ClampToEdgeWrapping; garland.needsUpdate = true;
@@ -1409,6 +1409,6 @@ document.addEventListener('visibilitychange', () => { if (SND.ctx) { if (documen
 
 boot().catch(e => { console.error(e); $('#loading .t').textContent = 'could not start: ' + e.message; });
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/sky-library/brand/gamepad.js"></script>
 </body>
 </html>

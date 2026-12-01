@@ -323,7 +323,7 @@ function progress() { $('load').querySelector('i').style.width = (100 * nLoaded 
 function loadTex(file, o = {}) {
   if (!file) return Promise.resolve(null);
   nTotal++;
-  return new Promise(res => texLoader.load('assets/' + file, t => {
+  return new Promise(res => texLoader.load('https://cdn.cloudbear.cloud/v2g/gallery/ember-path/game/assets/' + file, t => {
     t.colorSpace = o.linear ? THREE.NoColorSpace : THREE.SRGBColorSpace;
     t.anisotropy = 4;
     if (o.repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
@@ -334,7 +334,7 @@ function loadTex(file, o = {}) {
 function loadGLB(file) {
   if (!file) return Promise.resolve(null);
   nTotal++;
-  return new Promise(res => gltfLoader.load('assets/' + file, g => { nLoaded++; progress(); res(g); }, undefined, e => { nLoaded++; progress(); console.warn('missing model', file, e); res(null); }));
+  return new Promise(res => gltfLoader.load('https://cdn.cloudbear.cloud/v2g/gallery/ember-path/game/assets/' + file, g => { nLoaded++; progress(); res(g); }, undefined, e => { nLoaded++; progress(); console.warn('missing model', file, e); res(null); }));
 }
 const loadAll = (arr, o) => Promise.all((arr || []).map(f => loadTex(f, o))).then(a => a.filter(Boolean));
 function solidTex(hex) { const c = new THREE.Color(hex); const d = new Uint8Array([c.r * 255, c.g * 255, c.b * 255, 255]); const t = new THREE.DataTexture(d, 1, 1); t.needsUpdate = true; t.colorSpace = THREE.SRGBColorSpace; return t; }
@@ -953,7 +953,7 @@ async function audioInit() {
   AU.master = AU.ctx.createGain(); AU.master.gain.value = 0.9; AU.master.connect(AU.ctx.destination);
   const list = MAN.audio || {};
   await Promise.all(Object.entries(list).map(async ([k, f]) => {
-    try { const r = await fetch('assets/' + f); if (!r.ok) return; AU.buf[k] = await AU.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('audio', k, e); }
+    try { const r = await fetch('https://cdn.cloudbear.cloud/v2g/gallery/ember-path/game/assets/' + f); if (!r.ok) return; AU.buf[k] = await AU.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('audio', k, e); }
   }));
   const loop = (buf, vol, filt) => { const s = AU.ctx.createBufferSource(); s.buffer = buf; s.loop = true; const g = AU.ctx.createGain(); g.gain.value = 0; let n = s; if (filt) { n.connect(filt); n = filt; } n.connect(g).connect(AU.master); s.start(); g.gain.linearRampToValueAtTime(vol, AU.ctx.currentTime + 4); return g; };
   if (AU.buf.music) { AU.filt = AU.ctx.createBiquadFilter(); AU.filt.type = 'lowpass'; AU.filt.frequency.value = 16000; AU.musicGain = loop(AU.buf.music, 0.5, AU.filt); }
@@ -1461,7 +1461,7 @@ addEventListener('resize', onResize);
 
 // ---------------------------------------------------------------- init
 async function init() {
-  MAN = await fetch('assets/manifest.json').then(r => r.json());
+  MAN = await fetch('https://cdn.cloudbear.cloud/v2g/gallery/ember-path/game/assets/manifest.json').then(r => r.json());
   const tag = (arr, flag) => arr.map((t, i) => { t.userData.birch = (flag || [])[i] || false; return t; });
   const [treesGreen, treesAutumn, great, backdrop, gm, ga, gs, fgPlants, fgRocks, fgTrees, fgHang, sprouts, bushesGreen, bushesAutumn, bramble, spark, leaves, ash, paper] = await Promise.all([
     loadAll(MAN.trees.green), loadAll(MAN.trees.autumn), loadTex(MAN.great), loadTex(MAN.backdrop, { repeat: true }),
@@ -1475,8 +1475,8 @@ async function init() {
   ]);
   A = { treesGreen: tag(treesGreen, MAN.trees.greenBirch), treesAutumn: tag(treesAutumn, MAN.trees.autumnBirch), great, backdrop, groundMoss: gm, groundAutumn: ga, groundSide: gs,
     fgPlants, fgRocks, fgTrees, fgHang, sprouts, bushesGreen, bushesAutumn, bramble, spark: spark || solidTex('#ffffff'), leaves, ash, paper, lantern, boulder, log };
-  if (MAN.title) $('titleImg').src = 'assets/' + MAN.title; else $('titleImg').replaceWith(Object.assign(document.createElement('div'), { className: 'fallback', textContent: 'Ember Path' }));
-  if (MAN.icon) $('hudIcon').src = 'assets/' + MAN.icon; else $('hudIcon').remove();
+  if (MAN.title) $('titleImg').src = 'https://cdn.cloudbear.cloud/v2g/gallery/ember-path/game/assets/' + MAN.title; else $('titleImg').replaceWith(Object.assign(document.createElement('div'), { className: 'fallback', textContent: 'Ember Path' }));
+  if (MAN.icon) $('hudIcon').src = 'https://cdn.cloudbear.cloud/v2g/gallery/ember-path/game/assets/' + MAN.icon; else $('hudIcon').remove();
   if (paper) { grade.uniforms.uPaper.value = paper; grade.uniforms.uHasPaper.value = 1; }
 
   scene.add(new THREE.HemisphereLight(0xfff0d8, 0x4a3c30, 1.7));
@@ -1518,6 +1518,6 @@ async function init() {
 requestAnimationFrame(loop);
 init().catch(e => { console.error(e); $('load').querySelector('.bar').style.background = '#a33'; });
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/ember-path/brand/gamepad.js"></script>
 </body>
 </html>

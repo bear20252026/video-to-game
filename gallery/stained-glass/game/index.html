@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Stained Glass</title>
-<link rel="icon" type="image/png" href="assets/shard_icon.png" />
+<link rel="icon" type="image/png" href="https://cdn.cloudbear.cloud/v2g/gallery/stained-glass/game/assets/shard_icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
@@ -304,9 +304,9 @@ const texLoader = new THREE.TextureLoader(manager);
 const gltfLoader = new GLTFLoader(manager);
 const loadTex = (url, srgb = true) => new Promise((res, rej) => texLoader.load(url, (t) => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, rej));
 const loadGLB = (url) => new Promise((res) => gltfLoader.load(url, res, undefined, (e) => { console.warn('missing', url, e); res(null); }));
-const loadImg = (url) => new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = rej; im.src = url; });
+const loadImg = (url) => new Promise((res, rej) => { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => res(im); im.onerror = rej; im.src = url; });
 
-const A = 'assets/';
+const A = 'https://cdn.cloudbear.cloud/v2g/gallery/stained-glass/game/assets/';
 const [texWallA, texWallB, texWallC, texWallD, texGobo, texFloor, imgSolid, glbHero,
   glbPillar, glbChand, glbLantern, glbPew, glbCandle, glbTomb, texSprites, texVault] = await Promise.all([
   loadTex(A + 'wall_A.jpg'), loadTex(A + 'wall_B.jpg'), loadTex(A + 'wall_C.jpg'), loadTex(A + 'wall_D.jpg'),

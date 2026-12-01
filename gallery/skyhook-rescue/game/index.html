@@ -69,7 +69,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0c1116}
 <div id="ui">
   <div id="loading"><div class="t sc">Skyhook Rescue</div><div id="bar"><i></i></div></div>
   <div id="title">
-    <img id="logo" src="assets/logo.png" alt="Skyhook Rescue" onerror="this.style.display='none';document.getElementById('logoTxt').style.display='block'">
+    <img id="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/logo.png" alt="Skyhook Rescue" onerror="this.style.display='none';document.getElementById('logoTxt').style.display='block'">
     <div id="logoTxt" class="sc">Skyhook Rescue</div>
     <div class="tag">Two airships. One cable. A storm rising.</div>
     <div class="keys">
@@ -173,16 +173,16 @@ const tex = (k, u, srgb = true, rep = false) => loads.push(new Promise(res => te
   if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.anisotropy = MAXANI; A[k] = t; res();
 }, undefined, () => { console.warn('missing', u); res(); })));
-glb('ship', 'assets/airship.glb');
-glb('islandA', 'assets/island_a.glb'); glb('islandB', 'assets/island_b.glb'); glb('islandC', 'assets/island_c.glb');
-glb('lighthouse', 'assets/lighthouse.glb'); glb('pier', 'assets/pier.glb');
-glb('villager', 'assets/villager.glb'); glb('villager2', 'assets/villager2.glb'); glb('goat', 'assets/goat.glb'); glb('basket', 'assets/basket.glb');
-tex('sky', 'assets/sky.jpg'); tex('clouds', 'assets/clouds.png'); tex('sea', 'assets/sea.jpg', true, true);
-tex('fx', 'assets/fx.png'); tex('bolts', 'assets/bolts.jpg'); tex('rotor', 'assets/rotor.png'); tex('grass', 'assets/grass.jpg', true, true);
-tex('tufts', 'assets/tufts.png');
+glb('ship', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/airship.glb');
+glb('islandA', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/island_a.glb'); glb('islandB', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/island_b.glb'); glb('islandC', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/island_c.glb');
+glb('lighthouse', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/lighthouse.glb'); glb('pier', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/pier.glb');
+glb('villager', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/villager.glb'); glb('villager2', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/villager2.glb'); glb('goat', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/goat.glb'); glb('basket', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/basket.glb');
+tex('sky', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/sky.jpg'); tex('clouds', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/clouds.png'); tex('sea', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/sea.jpg', true, true);
+tex('fx', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/fx.png'); tex('bolts', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/bolts.jpg'); tex('rotor', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/rotor.png'); tex('grass', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/grass.jpg', true, true);
+tex('tufts', 'https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/tufts.png');
 manager.onProgress = (u, done, total) => { $('bar').firstElementChild.style.width = (100 * done / Math.max(total, 1)).toFixed(0) + '%'; };
 // icons for the HUD
-for (const el of document.querySelectorAll('.ico')) el.style.backgroundImage = 'url(assets/icons.png)';
+for (const el of document.querySelectorAll('.ico')) el.style.backgroundImage = 'url(https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/icons.png)';
 
 // ============================================================ model helpers
 function bake(gltf, ignoreNodeRot = false) {
@@ -1437,7 +1437,7 @@ const AU = {
     if (this.ctx) return; const C = window.AudioContext || window.webkitAudioContext; if (!C) return;
     this.ctx = new C(); this.master = this.ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(this.ctx.destination);
     const files = { music: 'music.mp3', storm: 'storm_loop.mp3', rotor: 'rotor_loop.mp3', thunder: 'thunder.mp3', crack: 'thunder_close.mp3', bleat: 'goat.mp3', cheer: 'cheer.mp3', whistle: 'whistle.mp3', thud: 'thud.mp3', clang: 'clang.mp3', horn: 'foghorn.mp3', wind: 'gust.mp3' };
-    Promise.all(Object.entries(files).map(([k, f]) => fetch('assets/audio/' + f).then(r => r.ok ? r.arrayBuffer() : null).then(b => b ? this.ctx.decodeAudioData(b) : null).then(d => { if (d) this.buf[k] = d; }).catch(() => {}))).then(() => { this.ready = true; this.startLoops(); });
+    Promise.all(Object.entries(files).map(([k, f]) => fetch('https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/audio/' + f).then(r => r.ok ? r.arrayBuffer() : null).then(b => b ? this.ctx.decodeAudioData(b) : null).then(d => { if (d) this.buf[k] = d; }).catch(() => {}))).then(() => { this.ready = true; this.startLoops(); });
   },
   resume() { if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
   loop(name, vol) {
@@ -1690,7 +1690,7 @@ function updateCamera(dt) {
 }
 
 // ============================================================ HUD
-function buildPips() { const p = $('pips'); p.innerHTML = ''; for (let i = 0; i < CFG.hull; i++) { const s = document.createElement('span'); s.className = 'ico i3 pip'; s.style.backgroundImage = 'url(assets/icons.png)'; p.appendChild(s); } }
+function buildPips() { const p = $('pips'); p.innerHTML = ''; for (let i = 0; i < CFG.hull; i++) { const s = document.createElement('span'); s.className = 'ico i3 pip'; s.style.backgroundImage = 'url(https://cdn.cloudbear.cloud/v2g/gallery/skyhook-rescue/game/assets/icons.png)'; p.appendChild(s); } }
 let hudCache = '';
 function updateHUD(force) {
   const nv = G.aboard.filter(m => m.type !== 'goat').length, ng = G.aboard.length - nv;

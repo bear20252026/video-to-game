@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
 <title>Train Painter</title>
-<link rel="icon" href="assets/ui/train.png">
+<link rel="icon" href="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/train.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -78,16 +78,16 @@
 <canvas id="c" tabindex="0"></canvas>
 
 <div id="hud">
-  <div id="steam" class="pill"><img src="assets/ui/coal.png" alt=""><div id="steamBar"><div id="steamFill"></div></div></div>
-  <div id="prog"><div id="progTrack"><div id="progFill"></div><img id="progTrain" src="assets/ui/train.png" alt=""></div><img id="progStation" src="assets/ui/station.png" alt=""></div>
-  <div id="stars" class="pill"><img src="assets/ui/star.png" alt=""><img src="assets/ui/star.png" alt=""><img src="assets/ui/star.png" alt=""></div>
+  <div id="steam" class="pill"><img src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/coal.png" alt=""><div id="steamBar"><div id="steamFill"></div></div></div>
+  <div id="prog"><div id="progTrack"><div id="progFill"></div><img id="progTrain" src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/train.png" alt=""></div><img id="progStation" src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/station.png" alt=""></div>
+  <div id="stars" class="pill"><img src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/star.png" alt=""><img src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/star.png" alt=""><img src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/star.png" alt=""></div>
 </div>
 <div id="timer">0:00</div>
 <div id="msg"></div>
 <div id="hint"></div>
 
 <div id="title" class="hidden">
-  <img class="logo" src="assets/ui/logo.png" alt="Train Painter">
+  <img class="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/logo.png" alt="Train Painter">
   <div class="controls">
     <span><span class="key">&larr;</span><span class="key">&rarr;</span> paint the rails</span>
     <span><span class="key">&uarr;</span> full steam</span>
@@ -100,7 +100,7 @@
 
 <div id="panel" class="hidden">
   <h2 id="ptitle">Station reached!</h2>
-  <div class="pstars"><img src="assets/ui/star.png" alt=""><img src="assets/ui/star.png" alt=""><img src="assets/ui/star.png" alt=""></div>
+  <div class="pstars"><img src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/star.png" alt=""><img src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/star.png" alt=""><img src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/ui/star.png" alt=""></div>
   <div class="ptime" id="ptime"></div>
   <div class="pnext" id="pnext">Space &#9656; next station</div>
 </div>
@@ -164,24 +164,24 @@ function makeNoise(seed) {
 // ---------------------------------------------------------------------
 const ASSETS = {
   models: {
-    loco: 'assets/models/loco.glb', tender: 'assets/models/tender.glb', pine: 'assets/models/pine.glb',
-    station: 'assets/models/station.glb', bridge: 'assets/models/bridge.glb', cloud: 'assets/models/cloud.glb',
-    mountain: 'assets/models/mountain.glb', rock: 'assets/models/rock.glb', flower: 'assets/models/flower.glb',
-    grass: 'assets/models/grass.glb', star: 'assets/models/star.glb', coal: 'assets/models/coal.glb',
-    fence: 'assets/models/fence.glb', sign: 'assets/models/sign.glb', sheep: 'assets/models/sheep.glb',
+    loco: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/loco.glb', tender: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/tender.glb', pine: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/pine.glb',
+    station: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/station.glb', bridge: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/bridge.glb', cloud: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/cloud.glb',
+    mountain: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/mountain.glb', rock: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/rock.glb', flower: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/flower.glb',
+    grass: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/grass.glb', star: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/star.glb', coal: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/coal.glb',
+    fence: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/fence.glb', sign: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/sign.glb', sheep: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/models/sheep.glb',
   },
   tex: {
-    grass: 'assets/textures/grass.jpg', sand: 'assets/textures/sand.jpg', water: 'assets/textures/water.jpg',
-    wood: 'assets/textures/wood.jpg', steel: 'assets/textures/steel.jpg', stone: 'assets/textures/stone.jpg', gravel: 'assets/textures/gravel.jpg',
-    sky: 'assets/textures/sky.jpg',
-    puff: 'assets/sprites/puff.png', sparkle: 'assets/sprites/sparkle.png', splash: 'assets/sprites/splash.png',
-    dust: 'assets/sprites/dust.png', arrow: 'assets/sprites/arrow.png', glow: 'assets/sprites/glow.png',
+    grass: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/textures/grass.jpg', sand: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/textures/sand.jpg', water: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/textures/water.jpg',
+    wood: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/textures/wood.jpg', steel: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/textures/steel.jpg', stone: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/textures/stone.jpg', gravel: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/textures/gravel.jpg',
+    sky: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/textures/sky.jpg',
+    puff: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/sprites/puff.png', sparkle: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/sprites/sparkle.png', splash: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/sprites/splash.png',
+    dust: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/sprites/dust.png', arrow: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/sprites/arrow.png', glow: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/sprites/glow.png',
   },
   audio: {
-    music: 'assets/audio/music.mp3', whistle: 'assets/audio/whistle.mp3', chuff: 'assets/audio/chuff.mp3',
-    star: 'assets/audio/star.mp3', coal: 'assets/audio/coal.mp3', crash: 'assets/audio/crash.mp3',
-    splash: 'assets/audio/splash.mp3', click: 'assets/audio/click.mp3', win: 'assets/audio/win.mp3',
-    fail: 'assets/audio/fail.mp3', bell: 'assets/audio/bell.mp3', baa: 'assets/audio/baa.mp3',
+    music: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/music.mp3', whistle: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/whistle.mp3', chuff: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/chuff.mp3',
+    star: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/star.mp3', coal: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/coal.mp3', crash: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/crash.mp3',
+    splash: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/splash.mp3', click: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/click.mp3', win: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/win.mp3',
+    fail: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/fail.mp3', bell: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/bell.mp3', baa: 'https://cdn.cloudbear.cloud/v2g/gallery/train-painter/game/assets/audio/baa.mp3',
   },
 };
 const G = { models: {}, tex: {}, audioData: {} };
@@ -1806,6 +1806,6 @@ async function boot() {
 boot();
 requestAnimationFrame(frame);
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/train-painter/brand/gamepad.js"></script>
 </body>
 </html>

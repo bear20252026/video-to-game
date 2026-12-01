@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Starlight Train</title>
-<link rel="icon" type="image/png" href="assets/ui/icon.png">
-<link href="../../../vendor/fonts/g_f03aa89691.css" rel="stylesheet">
+<link rel="icon" type="image/png" href="https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/ui/icon.png">
+<link href="https://cdn.cloudbear.cloud/v2g/vendor/fonts/g_f03aa89691.css" rel="stylesheet">
 <style>
   :root { --ink: #eef3f8; --warm: #ffd68a; --dim: rgba(222, 232, 246, .62); --glass: rgba(9, 16, 28, .38); }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1220; color: var(--ink);
@@ -42,7 +42,7 @@
   .pip.full { border-color: rgba(255, 214, 140, .8); box-shadow: 0 0 12px rgba(255, 190, 90, .45); }
   #journey { position: absolute; top: 30px; left: 50%; transform: translateX(-50%); width: min(34vw, 420px); height: 2px; background: rgba(230, 238, 250, .22); }
   #jfill { position: absolute; left: 0; top: 0; height: 100%; width: 0; background: linear-gradient(90deg, rgba(255,214,140,.2), rgba(255,214,140,.85)); }
-  #jmark { position: absolute; top: -11px; width: 24px; height: 24px; margin-left: -12px; background: url(assets/ui/star_icon.png) center / 150% no-repeat; filter: drop-shadow(0 0 6px rgba(255,190,90,.8)); }
+  #jmark { position: absolute; top: -11px; width: 24px; height: 24px; margin-left: -12px; background: url(https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/ui/star_icon.png) center / 150% no-repeat; filter: drop-shadow(0 0 6px rgba(255,190,90,.8)); }
   #jend { position: absolute; right: -6px; top: -4px; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(#ffd9b0, rgba(255,190,140,0)); }
   #scorebox { position: absolute; right: 28px; top: 12px; text-align: right; }
   #score { font-size: 36px; font-weight: 600; letter-spacing: .04em; text-shadow: 0 0 12px rgba(0,0,0,.45); }
@@ -61,7 +61,7 @@
   .popup { position: absolute; left: 0; top: 0; font-size: 26px; font-weight: 600; color: #fff1cf; text-shadow: 0 0 10px rgba(255, 180, 70, .9), 0 1px 3px rgba(10, 16, 30, .75); white-space: nowrap; }
   .popup.big { font-size: 38px; }
   #edges { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
-  .edge { position: absolute; width: 34px; height: 34px; margin-top: -17px; background: url(assets/ui/star_icon.png) center / 160% no-repeat; filter: drop-shadow(0 0 8px rgba(255,190,90,.9));
+  .edge { position: absolute; width: 34px; height: 34px; margin-top: -17px; background: url(https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/ui/star_icon.png) center / 160% no-repeat; filter: drop-shadow(0 0 8px rgba(255,190,90,.9));
     animation: nudge 0.9s ease-in-out infinite; }
   .edge::after { content: ''; position: absolute; top: 12px; left: -10px; border: 6px solid transparent; border-right: 8px solid rgba(255, 214, 140, .85); }
   .edge.r::after { left: auto; right: -10px; border-right-color: transparent; border-left: 8px solid rgba(255, 214, 140, .85); }
@@ -85,8 +85,8 @@
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "../../../vendor/three@0.160.0/build/three.module.js",
-  "three/addons/": "../../../vendor/three@0.160.0/examples/jsm/"
+  "three": "https://cdn.cloudbear.cloud/v2g/vendor/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.cloudbear.cloud/v2g/vendor/three@0.160.0/examples/jsm/"
 } }
 </script>
 </head>
@@ -96,7 +96,7 @@
 <div id="loading" class="screen"><div class="label">Starlight Train</div><div class="bar"><div id="loadbar"></div></div></div>
 
 <div id="title" class="screen hidden">
-  <img id="logo" src="assets/ui/title.png" alt="Starlight Train">
+  <img id="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/ui/title.png" alt="Starlight Train">
   <div class="press">Press Start</div>
   <div class="keys"><b>&larr; &rarr; &uarr; &darr;</b> run &nbsp;&middot;&nbsp; <b>Space</b> jump, hold to glide &nbsp;&middot;&nbsp; <b>Enter</b> start<br>Gamepad: <b>stick</b> &middot; <b>A</b> &middot; <b>Start</b></div>
 </div>
@@ -124,6 +124,6 @@
 <div id="soundhint">Click for sound</div>
 
 <script type="module" src="src/main.js"></script>
-<script src="../brand/arcade-bridge.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/brand/arcade-bridge.js"></script>
 </body>
 </html>

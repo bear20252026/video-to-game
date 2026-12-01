@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Paper Moon Stairs</title>
-<link rel="icon" type="image/webp" href="assets/img/moon.webp">
+<link rel="icon" type="image/webp" href="https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/moon.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
@@ -234,16 +234,16 @@ const T = {};
 function tex(name, url, { srgb = true, repeat = false } = {}) {
   T[name] = texLoader.load(url, t => { t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; } t.needsUpdate = true; });
 }
-tex('skyDusk', 'assets/img/sky_dusk.jpg'); tex('skyNight', 'assets/img/sky_night.jpg');
-tex('cloudA', 'assets/img/cloud_a.webp'); tex('cloudTower', 'assets/img/cloud_tower.webp'); tex('cloudBank', 'assets/img/cloud_bank.webp');
-tex('moon', 'assets/img/moon.webp'); tex('sparkles', 'assets/img/sparkles.webp'); tex('flora', 'assets/img/flora_atlas.webp');
-tex('tree', 'assets/img/tree.webp'); tex('rock', 'assets/img/rock_tex.jpg', { repeat: true }); tex('stone', 'assets/img/stone_tex.jpg', { repeat: true });
-tex('paper', 'assets/img/paper.jpg', { srgb: false, repeat: true });
+tex('skyDusk', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/sky_dusk.jpg'); tex('skyNight', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/sky_night.jpg');
+tex('cloudA', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/cloud_a.webp'); tex('cloudTower', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/cloud_tower.webp'); tex('cloudBank', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/cloud_bank.webp');
+tex('moon', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/moon.webp'); tex('sparkles', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/sparkles.webp'); tex('flora', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/flora_atlas.webp');
+tex('tree', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/tree.webp'); tex('rock', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/rock_tex.jpg', { repeat: true }); tex('stone', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/stone_tex.jpg', { repeat: true });
+tex('paper', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/paper.jpg', { srgb: false, repeat: true });
 let floraMeta = null, girlGltf = null, lanternGltf = null, musicBuf = null;
-fetch('assets/img/flora_atlas.json').then(r => r.json()).then(j => floraMeta = j);
-fetch('assets/audio/music.mp3').then(r => r.arrayBuffer()).then(b => musicBuf = b).catch(() => {});
-gltfLoader.load('assets/models/girl.glb', g => girlGltf = g);
-gltfLoader.load('assets/models/lantern.glb', g => lanternGltf = g);
+fetch('https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/img/flora_atlas.json').then(r => r.json()).then(j => floraMeta = j);
+fetch('https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/audio/music.mp3').then(r => r.arrayBuffer()).then(b => musicBuf = b).catch(() => {});
+gltfLoader.load('https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/models/girl.glb', g => girlGltf = g);
+gltfLoader.load('https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/game/assets/models/lantern.glb', g => lanternGltf = g);
 const loaded = new Promise(res => { manager.onLoad = res; });
 
 // =====================================================================================
@@ -1434,6 +1434,6 @@ function tick() {
 }
 main();
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/paper-moon-stairs/brand/gamepad.js"></script>
 </body>
 </html>

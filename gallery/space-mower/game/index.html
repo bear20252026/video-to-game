@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Space Mower</title>
-<link rel="icon" href="assets/icon_helmet.png">
+<link rel="icon" href="https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/icon_helmet.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -260,8 +260,8 @@ const gltfLoader = new GLTFLoader(manager).setMeshoptDecoder(MeshoptDecoder);
 const texLoader = new THREE.TextureLoader(manager);
 const loadGLB = url => new Promise(res => gltfLoader.load(url, g => res(g.scene), undefined, () => { console.warn('missing', url); res(null); }));
 const loadTex = (url, srgb = true) => new Promise(res => texLoader.load(url, t => { if (srgb) t.colorSpace = THREE.SRGBColorSpace; res(t); }, undefined, () => { console.warn('missing', url); res(null); }));
-const AUDIO_FILES = { music: 'assets/music.mp3', engine: 'assets/sfx_engine.mp3', cut: 'assets/sfx_cut.mp3', impact: 'assets/sfx_impact.mp3',
-  whoosh: 'assets/sfx_whoosh.mp3', chime: 'assets/sfx_chime.mp3', bonk: 'assets/sfx_bonk.mp3', win: 'assets/sfx_win.mp3', hurt: 'assets/sfx_hurt.mp3' };
+const AUDIO_FILES = { music: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/music.mp3', engine: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/sfx_engine.mp3', cut: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/sfx_cut.mp3', impact: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/sfx_impact.mp3',
+  whoosh: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/sfx_whoosh.mp3', chime: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/sfx_chime.mp3', bonk: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/sfx_bonk.mp3', win: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/sfx_win.mp3', hurt: 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/sfx_hurt.mp3' };
 const audioData = {};
 
 const A = {};
@@ -270,16 +270,16 @@ async function loadAll() {
   const texs = { tall: 'tex_grass_tall.jpg', cut: 'tex_grass_cut.jpg', tuft: 'tuft_atlas.png', flowers: 'flowers_atlas.png', skyDay: 'sky_day.jpg',
     skySpace: 'sky_space.jpg', puff: 'fx_puff.png', dust: 'fx_dust.png', fire: 'fx_fire.png', ring: 'fx_ring.png', spark: 'fx_spark.png' };
   const jobs = [];
-  for (const [k, f] of Object.entries(glbs)) jobs.push(loadGLB(`assets/${f}.glb`).then(s => A[k] = s));
-  for (const [k, f] of Object.entries(texs)) jobs.push(loadTex(`assets/${f}`).then(t => A[k] = t));
+  for (const [k, f] of Object.entries(glbs)) jobs.push(loadGLB(`https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/${f}.glb`).then(s => A[k] = s));
+  for (const [k, f] of Object.entries(texs)) jobs.push(loadTex(`https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/${f}`).then(t => A[k] = t));
   for (const [k, u] of Object.entries(AUDIO_FILES)) jobs.push(fetch(u).then(r => r.ok ? r.arrayBuffer() : null).then(b => { if (b) audioData[k] = b; }).catch(() => {}));
   await Promise.all(jobs);
   $('logo').onerror = () => { $('logo').style.display = 'none'; };
   $('clockIco').onerror = () => { $('clockIco').style.display = 'none'; };
-  $('logo').src = 'assets/logo.webp';
-  $('clockIco').src = 'assets/icon_clock.png';
+  $('logo').src = 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/logo.webp';
+  $('clockIco').src = 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/icon_clock.png';
   $('turboIco').onerror = () => { $('turboIco').style.display = 'none'; };
-  $('turboIco').src = 'assets/icon_turbo.png';
+  $('turboIco').src = 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/icon_turbo.png';
 }
 
 // normalize a model: base at y=0, centred in xz, scaled so that `dim` (x|y|z|xz) equals `size`
@@ -1135,7 +1135,7 @@ function setText(id, t) { if (hudCache[id] !== t) { hudCache[id] = t; $(id).text
 function updateHud(force) {
   if (force) {
     const lives = $('lives'); lives.innerHTML = '';
-    for (let i = 0; i < 3; i++) { const im = document.createElement('img'); im.src = 'assets/icon_helmet.png'; im.alt = ''; im.onerror = () => { im.style.visibility = 'hidden'; }; if (i >= G.lives) im.className = 'lost'; lives.appendChild(im); }
+    for (let i = 0; i < 3; i++) { const im = document.createElement('img'); im.src = 'https://cdn.cloudbear.cloud/v2g/gallery/space-mower/game/assets/icon_helmet.png'; im.alt = ''; im.onerror = () => { im.style.visibility = 'hidden'; }; if (i >= G.lives) im.className = 'lost'; lives.appendChild(im); }
     $('progTarget').style.left = '80%';
     setText('lvl', `LEVEL ${G.level}`);
   }
@@ -1580,6 +1580,6 @@ async function init() {
 }
 init();
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/space-mower/brand/gamepad.js"></script>
 </body>
 </html>

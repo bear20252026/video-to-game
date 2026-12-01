@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Glass Greenhouse</title>
-<link rel="icon" href="assets/ui/icon_pane.png">
-<link href="../../../vendor/fonts/g_125e9a0330.css" rel="stylesheet">
+<link rel="icon" href="https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/ui/icon_pane.png">
+<link href="https://cdn.cloudbear.cloud/v2g/vendor/fonts/g_125e9a0330.css" rel="stylesheet">
 <style>
   :root { --ink: #1d2a21; --cream: #fbf6e8; --gold: #ffd37a; }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #c9d6dd; font-family: 'Fraunces', Georgia, serif; user-select: none; -webkit-user-select: none; }
@@ -53,8 +53,8 @@
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "../../../vendor/three@0.160.0/build/three.module.js",
-  "three/addons/": "../../../vendor/three@0.160.0/examples/jsm/"
+  "three": "https://cdn.cloudbear.cloud/v2g/vendor/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.cloudbear.cloud/v2g/vendor/three@0.160.0/examples/jsm/"
 } }
 </script>
 </head>
@@ -62,18 +62,18 @@
 <div id="ui">
   <div id="flash"></div>
   <div id="title" class="layer"><div class="col">
-    <img src="assets/ui/title.webp" alt="Glass Greenhouse">
+    <img src="https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/ui/title.webp" alt="Glass Greenhouse">
     <div class="press">PRESS START</div>
     <div class="hint"><b>&#9664;&#9654;&#9650;&#9660;</b> MOVE &nbsp; <b>SPACE</b>/<b>A</b> OPEN &middot; JUMP &nbsp; <b>M</b> SOUND</div>
   </div></div>
   <div id="hud">
-    <div class="it"><span class="sun"><img src="assets/ui/icon_sun.png" alt=""><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(29,42,33,.18)" stroke-width="3"/><circle id="ring" cx="20" cy="20" r="17" fill="none" stroke="#e8a53a" stroke-width="3" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg></span><span id="lights">0/5</span></div>
-    <div class="it"><img src="assets/ui/icon_seed.png" alt=""><span id="seeds">0/12</span></div>
+    <div class="it"><span class="sun"><img src="https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/ui/icon_sun.png" alt=""><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="none" stroke="rgba(29,42,33,.18)" stroke-width="3"/><circle id="ring" cx="20" cy="20" r="17" fill="none" stroke="#e8a53a" stroke-width="3" stroke-linecap="round" stroke-dasharray="106.8" stroke-dashoffset="0"/></svg></span><span id="lights">0/5</span></div>
+    <div class="it"><img src="https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/ui/icon_seed.png" alt=""><span id="seeds">0/12</span></div>
     <div class="it"><span id="time">0:00</span></div>
   </div>
   <div id="prompt"><div class="btn">A</div><span id="ptxt">OPEN</span></div>
   <div id="end" class="layer">
-    <img src="assets/ui/title.webp" alt="">
+    <img src="https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/ui/title.webp" alt="">
     <div class="bottom">
       <div class="big">IN FULL BLOOM</div>
       <div class="stats">
@@ -262,7 +262,7 @@ const musicGain = AC.createGain(); musicGain.gain.value = 0.0; musicGain.connect
 const sfxGain = AC.createGain(); sfxGain.gain.value = 0.85; sfxGain.connect(master);
 const BUF = {};
 function loadAudio(name) {
-  return track(fetch(`assets/audio/${name}.mp3`).then((r) => r.ok ? r.arrayBuffer() : null).then((ab) => ab ? AC.decodeAudioData(ab) : null).then((b) => { BUF[name] = b; }).catch(() => { BUF[name] = null; }));
+  return track(fetch(`https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/audio/${name}.mp3`).then((r) => r.ok ? r.arrayBuffer() : null).then((ab) => ab ? AC.decodeAudioData(ab) : null).then((b) => { BUF[name] = b; }).catch(() => { BUF[name] = null; }));
 }
 function sfx(name, { vol = 1, rate = 1, delay = 0 } = {}) {
   const b = BUF[name]; if (!b || AC.state !== 'running') return null;
@@ -281,14 +281,14 @@ function unlockAudio() { if (AC.state !== 'running') AC.resume().then(startLoops
 const A = {};
 async function loadAll() {
   const jobs = {
-    sky: loadTex('assets/tex/sky.jpg', { nomip: true }), moss: loadTex('assets/tex/moss.jpg', { repeat: true }), stone: loadTex('assets/tex/stone.jpg', { repeat: true }),
-    ground: loadTex('assets/tex/ground.jpg'), bark: loadTex('assets/tex/bark.jpg', { repeat: true }),
-    iron: loadTex('assets/tex/iron.jpg', { repeat: true }), beam: loadTex('assets/tex/beam.jpg', { repeat: true, linear: true }), glow: loadTex('assets/tex/glow.jpg'),
-    flowersT: loadTex('assets/sprites/flowers.webp'), foliageT: loadTex('assets/sprites/foliage.webp'), grassT: loadTex('assets/sprites/grass.webp'),
-    ivyT: loadTex('assets/sprites/ivy.webp'), cloudsT: loadTex('assets/sprites/clouds.webp'),
-    flowersJ: loadJSON('assets/sprites/flowers.json'), foliageJ: loadJSON('assets/sprites/foliage.json'), grassJ: loadJSON('assets/sprites/grass.json'),
-    ivyJ: loadJSON('assets/sprites/ivy.json'), cloudsJ: loadJSON('assets/sprites/clouds.json'),
-    robot: loadGLB('assets/models/robot.glb'), step: loadGLB('assets/models/step.glb'), finial: loadGLB('assets/models/finial.glb'), crank: loadGLB('assets/models/crank.glb'),
+    sky: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/tex/sky.jpg', { nomip: true }), moss: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/tex/moss.jpg', { repeat: true }), stone: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/tex/stone.jpg', { repeat: true }),
+    ground: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/tex/ground.jpg'), bark: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/tex/bark.jpg', { repeat: true }),
+    iron: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/tex/iron.jpg', { repeat: true }), beam: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/tex/beam.jpg', { repeat: true, linear: true }), glow: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/tex/glow.jpg'),
+    flowersT: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/flowers.webp'), foliageT: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/foliage.webp'), grassT: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/grass.webp'),
+    ivyT: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/ivy.webp'), cloudsT: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/clouds.webp'),
+    flowersJ: loadJSON('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/flowers.json'), foliageJ: loadJSON('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/foliage.json'), grassJ: loadJSON('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/grass.json'),
+    ivyJ: loadJSON('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/ivy.json'), cloudsJ: loadJSON('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/sprites/clouds.json'),
+    robot: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/models/robot.glb'), step: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/models/step.glb'), finial: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/models/finial.glb'), crank: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/game/assets/models/crank.glb'),
   };
   AUDIO_FILES.forEach((n) => loadAudio(n));
   const keys = Object.keys(jobs);
@@ -1949,6 +1949,6 @@ async function boot() {
 }
 boot().catch((e) => { console.error(e); });
 </script>
-<script src="../brand/arcade-bridge.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/glass-greenhouse/brand/arcade-bridge.js"></script>
 </body>
 </html>

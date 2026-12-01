@@ -901,9 +901,9 @@ function spawnShade() {
 
 // ------------------------------------------------------------------ audio
 const AU = { ctx: null, buf: {}, master: null, music: null, amb: null, ready: false };
-const AUDIO_FILES = { music: 'assets/audio/music.mp3', amb: 'assets/audio/ambience.mp3', chime: 'assets/audio/chime.mp3',
-  flare: 'assets/audio/flare.mp3', shade: 'assets/audio/shade.mp3', way: 'assets/audio/waypost.mp3', mote: 'assets/audio/mote.mp3',
-  finale: 'assets/audio/finale.mp3', lost: 'assets/audio/lost.mp3' };
+const AUDIO_FILES = { music: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/music.mp3', amb: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/ambience.mp3', chime: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/chime.mp3',
+  flare: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/flare.mp3', shade: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/shade.mp3', way: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/waypost.mp3', mote: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/mote.mp3',
+  finale: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/finale.mp3', lost: 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/audio/lost.mp3' };
 async function initAudio() {
   if (AU.ctx) return;
   try {
@@ -1364,27 +1364,27 @@ function frame(now) {
 }
 
 async function boot() {
-  const manifest = await loadJSON('assets/manifest.json') || {};
+  const manifest = await loadJSON('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/manifest.json') || {};
   const sp = manifest.sprites || {};
   const P = [];
-  const texList = (arr) => Promise.all((arr || []).map(f => loadTex('assets/' + f)));
+  const texList = (arr) => Promise.all((arr || []).map(f => loadTex('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/' + f)));
   P.push(texList(sp.trees).then(t => A.trees = t.filter(Boolean)));
   P.push(texList(sp.canopy).then(t => A.canopy = t.filter(Boolean)));
   P.push(texList(sp.bushes).then(t => A.bushes = t.filter(Boolean)));
   P.push(texList(sp.plants).then(t => A.plants = t.filter(Boolean)));
   P.push(texList(sp.crowns).then(t => A.crowns = t.filter(Boolean)));
-  P.push(loadTex('assets/bg_far.jpg', { mirror: true }).then(t => A.bgFar = t));
-  P.push(loadTex('assets/glade.jpg').then(t => A.glade = t));
-  P.push(loadTex('assets/ground.jpg', { repeat: true }).then(t => A.ground = t));
-  P.push(loadTex('assets/fog.jpg', { srgb: false, repeat: true }).then(t => A.fog = t));
-  P.push(loadTex('assets/rays.jpg', { srgb: false }).then(t => A.rays = t));
-  P.push(loadTex('assets/paper.jpg', { srgb: false, repeat: true }).then(t => A.paper = t));
-  P.push(loadTex('assets/shade.png').then(t => A.shade = t));
-  P.push(loadGLB('assets/deer.glb').then(g => A.deerGLB = g));
-  P.push(loadGLB('assets/shepherd.glb').then(g => A.shepGLB = g));
-  P.push(loadGLB('assets/lantern.glb').then(g => A.lanternGLB = g));
-  P.push(loadGLB('assets/waystone.glb').then(g => A.wayGLB = g));
-  document.getElementById('logo').src = 'assets/title.png';
+  P.push(loadTex('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/bg_far.jpg', { mirror: true }).then(t => A.bgFar = t));
+  P.push(loadTex('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/glade.jpg').then(t => A.glade = t));
+  P.push(loadTex('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/ground.jpg', { repeat: true }).then(t => A.ground = t));
+  P.push(loadTex('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/fog.jpg', { srgb: false, repeat: true }).then(t => A.fog = t));
+  P.push(loadTex('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/rays.jpg', { srgb: false }).then(t => A.rays = t));
+  P.push(loadTex('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/paper.jpg', { srgb: false, repeat: true }).then(t => A.paper = t));
+  P.push(loadTex('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/shade.png').then(t => A.shade = t));
+  P.push(loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/deer.glb').then(g => A.deerGLB = g));
+  P.push(loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/shepherd.glb').then(g => A.shepGLB = g));
+  P.push(loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/lantern.glb').then(g => A.lanternGLB = g));
+  P.push(loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/waystone.glb').then(g => A.wayGLB = g));
+  document.getElementById('logo').src = 'https://cdn.cloudbear.cloud/v2g/gallery/fog-shepherd/game/assets/title.png';
   await Promise.all(P);
   A.wayFlameY = manifest.wayFlameY;
   A.sprites = { trees: A.trees, canopy: A.canopy, bushes: A.bushes, plants: A.plants, crowns: A.crowns };

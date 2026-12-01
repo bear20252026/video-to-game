@@ -73,14 +73,14 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 
 <div id="hud" class="layer">
   <div id="timer"><div class="num">0</div><div id="prog"><div class="fill"></div><div class="camp"></div><div class="boat"></div></div></div>
-  <div id="wisps"><img src="assets/wisp_icon.png" alt=""><span>0</span></div>
+  <div id="wisps"><img src="https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/wisp_icon.png" alt=""><span>0</span></div>
   <div id="score">0</div>
   <div id="gust"><div class="pip"><i></i></div><div class="pip"><i></i></div><div class="pip"><i></i></div><span id="gustkey">SPACE / A</span></div>
 </div>
 <div id="veil"></div>
 
 <div id="title" class="screen">
-  <img src="assets/title.png" alt="Aurora Skiff">
+  <img src="https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/title.png" alt="Aurora Skiff">
   <div class="bottom">
     <div class="press">Press Enter or Start</div>
     <div class="hint">Steer &#8592; &#8594; or stick &nbsp;&middot;&nbsp; Ride the wind &nbsp;&middot;&nbsp; Gust: Space or A</div>
@@ -1863,16 +1863,16 @@ addEventListener('resize', resize);
    ========================================================================= */
 async function boot() {
   const texList = [
-    ['sky', 'assets/sky.jpg'], ['aurora', 'assets/aurora.jpg'], ['clouds', 'assets/clouds.png'], ['clouds2', 'assets/clouds2.png'], ['ridge', 'assets/ridge.png'],
-    ['sand', 'assets/sand.jpg', true, true], ['sail', 'assets/sail.png'], ['wood', 'assets/wood.jpg', true, true], ['shrub', 'assets/shrub.png'],
-    ['wisp', 'assets/wisp.jpg'], ['puff', 'assets/puff.jpg']
+    ['sky', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/sky.jpg'], ['aurora', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/aurora.jpg'], ['clouds', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/clouds.png'], ['clouds2', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/clouds2.png'], ['ridge', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/ridge.png'],
+    ['sand', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/sand.jpg', true, true], ['sail', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/sail.png'], ['wood', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/wood.jpg', true, true], ['shrub', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/shrub.png'],
+    ['wisp', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/wisp.jpg'], ['puff', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/puff.jpg']
   ];
   const sfx = ['wind', 'sand', 'gust', 'enter', 'wisp', 'gate', 'miss', 'crash', 'land', 'brush', 'win', 'lose', 'start', 'tick'];
   const jobs = [
     ...texList.map(([k, u, s, r]) => loadTex(u, s !== false, !!r).then(t => { T[k] = t; })),
-    ...['hull:skiff_hull', 'nomad:nomad', 'monolith:monolith', 'rock:rock', 'bones:bones', 'tent:tent'].map(s => { const [k, f] = s.split(':'); return loadGLB('assets/' + f + '.glb').then(m => { M[k] = m; }); }),
-    Snd.load('music', 'assets/music.mp3'),
-    ...sfx.map(n => Snd.load(n, 'assets/sfx_' + n + '.ogg'))
+    ...['hull:skiff_hull', 'nomad:nomad', 'monolith:monolith', 'rock:rock', 'bones:bones', 'tent:tent'].map(s => { const [k, f] = s.split(':'); return loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/' + f + '.glb').then(m => { M[k] = m; }); }),
+    Snd.load('music', 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/music.mp3'),
+    ...sfx.map(n => Snd.load(n, 'https://cdn.cloudbear.cloud/v2g/gallery/aurora-skiff/game/assets/sfx_' + n + '.ogg'))
   ];
   await Promise.all(jobs);
   // generated PBR models: treat as non-metallic so they read under the night sky lighting

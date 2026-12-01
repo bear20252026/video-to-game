@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Whale Song</title>
-<link rel="icon" type="image/webp" href="assets/ui_orb.webp">
+<link rel="icon" type="image/webp" href="https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/ui_orb.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
@@ -25,14 +25,14 @@
   @keyframes breathe { 0%, 100% { opacity: .42; } 50% { opacity: 1; } }
   #hud { position: fixed; inset: 0; pointer-events: none; z-index: 10; opacity: 0; transition: opacity 1.6s; }
   #breath { position: absolute; left: 28px; bottom: 26px; display: flex; align-items: center; gap: 10px; transition: transform .25s; }
-  #breath .ico { width: 30px; height: 30px; background: url(assets/ui_bubble.webp) center/contain no-repeat; }
+  #breath .ico { width: 30px; height: 30px; background: url(https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/ui_bubble.webp) center/contain no-repeat; }
   #breath .track { width: 160px; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, .14); overflow: hidden; }
   #breath .fill { height: 100%; width: 100%; background: linear-gradient(90deg, #7fd8f5, #effcff); border-radius: 2px; }
   #breath.low .fill { background: linear-gradient(90deg, #ff8f7f, #ffd9cf); }
   #breath.low { animation: pulse .9s ease-in-out infinite; }
   @keyframes pulse { 50% { transform: scale(1.06); } }
   #notes { position: absolute; right: 30px; top: 20px; display: flex; align-items: center; gap: 6px; font-size: 28px; letter-spacing: .06em; text-shadow: 0 0 18px rgba(120, 220, 255, .5); }
-  #notes .ico { width: 40px; height: 40px; background: url(assets/ui_orb.webp) center/contain no-repeat; }
+  #notes .ico { width: 40px; height: 40px; background: url(https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/ui_orb.webp) center/contain no-repeat; }
   #notes.pop span { animation: pop .35s ease-out; display: inline-block; }
   @keyframes pop { 40% { transform: scale(1.35); } }
   #progress { position: absolute; left: 50%; top: 32px; transform: translateX(-50%); width: min(36vw, 420px); height: 1px; background: rgba(255, 255, 255, .22); }
@@ -50,7 +50,7 @@
 <body>
 <div id="loading" class="overlay"><div>Whale Song</div><div class="bar"><i></i></div></div>
 <div id="title" class="overlay">
-  <img src="assets/title_alpha.webp" alt="Whale Song">
+  <img src="https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/title_alpha.webp" alt="Whale Song">
   <div class="prompt">press any key to dive</div>
   <div class="keys"><kbd>W A S D</kbd> / <kbd>&larr; &uarr; &darr; &rarr;</kbd> swim &nbsp;&middot;&nbsp; <kbd>Shift</kbd> kick &nbsp;&middot;&nbsp; <kbd>Space</kbd> sing<br>Glide along the whale's song &middot; follow her to the light</div>
 </div>
@@ -62,7 +62,7 @@
   <div id="hint"></div>
 </div>
 <div id="end" class="overlay">
-  <img src="assets/title_alpha.webp" alt="">
+  <img src="https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/title_alpha.webp" alt="">
   <div class="stats" id="endStats"></div>
   <div class="prompt">press enter to dive again</div>
 </div>
@@ -189,20 +189,20 @@ function tex(url, o = {}) {
   return t;
 }
 const T = {
-  deep: tex('assets/bg_deep.jpg', { mirror: true }),
-  surf: tex('assets/bg_surface.jpg', { mirror: true }),
-  rocksA: tex('assets/rocks_a.webp'), rocksB: tex('assets/rocks_b.webp'),
-  reefA: tex('assets/reef_a.webp'), reefB: tex('assets/reef_b.webp'),
-  jelly: tex('assets/jelly_alpha.webp'),
-  orb: tex('assets/fx_orb.webp'), bubble: tex('assets/fx_bubble.webp'), spark: tex('assets/fx_spark.webp'), dot: tex('assets/fx_dot.webp'),
-  streak: tex('assets/streak.webp', { repeat: true }),
-  rays: tex('assets/godrays.webp'),
-  caustics: tex('assets/caustics.webp', { repeat: true, linear: true }),
-  paper: tex('assets/paper.webp', { repeat: true, linear: true }),
-  scarf: tex('assets/scarf.webp', { mirror: true }),
+  deep: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/bg_deep.jpg', { mirror: true }),
+  surf: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/bg_surface.jpg', { mirror: true }),
+  rocksA: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/rocks_a.webp'), rocksB: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/rocks_b.webp'),
+  reefA: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/reef_a.webp'), reefB: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/reef_b.webp'),
+  jelly: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/jelly_alpha.webp'),
+  orb: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/fx_orb.webp'), bubble: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/fx_bubble.webp'), spark: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/fx_spark.webp'), dot: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/fx_dot.webp'),
+  streak: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/streak.webp', { repeat: true }),
+  rays: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/godrays.webp'),
+  caustics: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/caustics.webp', { repeat: true, linear: true }),
+  paper: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/paper.webp', { repeat: true, linear: true }),
+  scarf: tex('https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/scarf.webp', { mirror: true }),
 };
 const MODELS = {};
-for (const n of ['whale', 'diver', 'fish']) gltfLoader.load(`assets/${n}.glb`, (g) => { MODELS[n] = g; });
+for (const n of ['whale', 'diver', 'fish']) gltfLoader.load(`https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/${n}.glb`, (g) => { MODELS[n] = g; });
 const loadBar = document.querySelector('#loading .bar i');
 manager.onProgress = (url, loaded, total) => { loadBar.style.width = (100 * loaded / total).toFixed(0) + '%'; };
 manager.onError = (url) => console.warn('failed to load', url);
@@ -237,7 +237,7 @@ const AudioSys = {
     this.verb.connect(this.verbOut); this.verbOut.connect(this.master);
     // low-pass "underwater" filter on the whole sfx bus
     this.lp = ctx.createBiquadFilter(); this.lp.type = 'lowpass'; this.lp.frequency.value = 5200; this.lp.connect(this.sfx);
-    const files = { music: 'assets/music.mp3', ambience: 'assets/ambience.mp3', call1: 'assets/whale_call_1.mp3', call2: 'assets/whale_call_2.mp3', call3: 'assets/whale_call_3.mp3', hum: 'assets/hum.mp3' };
+    const files = { music: 'https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/music.mp3', ambience: 'https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/ambience.mp3', call1: 'https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/whale_call_1.mp3', call2: 'https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/whale_call_2.mp3', call3: 'https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/whale_call_3.mp3', hum: 'https://cdn.cloudbear.cloud/v2g/gallery/whale-song/game/assets/hum.mp3' };
     for (const [k, u] of Object.entries(files)) {
       fetch(u).then(r => r.ok ? r.arrayBuffer() : Promise.reject(u)).then(b => ctx.decodeAudioData(b)).then(buf => {
         this.buffers[k] = buf;

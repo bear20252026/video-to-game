@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Kite Rider</title>
-<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="icon" type="image/png" href="https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
@@ -81,7 +81,7 @@
 </div>
 <div id="title" class="hidden">
   <div id="titleTop">
-    <img id="logo" src="assets/logo.png" alt="Kite Rider">
+    <img id="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/logo.png" alt="Kite Rider">
     <div id="prompt" class="shadow">Press Space or tap to fly</div>
   </div>
   <div class="keys shadow">
@@ -1587,7 +1587,7 @@ const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0.05);
 
 // ------------------------------------------------------------------ audio (fal generated)
 const AUDIO = { ctx: null, buffers: {}, music: null, wind: null, spray: null, master: null, started: false };
-const SFX_FILES = { music: 'assets/music.mp3', wind: 'assets/sfx_wind.mp3', spray: 'assets/sfx_spray.mp3', gate: 'assets/sfx_gate.mp3', chime: 'assets/sfx_chime.mp3', crash: 'assets/sfx_crash.mp3', boost: 'assets/sfx_boost.mp3', splash: 'assets/sfx_splash.mp3' };
+const SFX_FILES = { music: 'https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/music.mp3', wind: 'https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/sfx_wind.mp3', spray: 'https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/sfx_spray.mp3', gate: 'https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/sfx_gate.mp3', chime: 'https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/sfx_chime.mp3', crash: 'https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/sfx_crash.mp3', boost: 'https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/sfx_boost.mp3', splash: 'https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/sfx_splash.mp3' };
 const audioData = {};
 function preloadAudio() {
   return Promise.all(Object.entries(SFX_FILES).map(([k, url]) => track(fetch(url).then((r) => (r.ok ? r.arrayBuffer() : null)).then((b) => { audioData[k] = b; }).catch(() => {}))));
@@ -2267,18 +2267,18 @@ function render() {
 async function boot() {
   resize();
   const [girlG, kiteG, kiteTex, towerG, rotorG, pineG, treeG, bushG, houseG, craneG, rice, grass, earth, water, paper, cloudList, mtnTex] = await Promise.all([
-    loadGLB('assets/girl.glb'), loadGLB('assets/kite.glb'), loadTex('assets/kite_tex.jpg', { repeat: false, aniso: 8 }),
-    loadGLB('assets/turbine_tower.glb'), loadGLB('assets/turbine_rotor.glb'),
-    loadGLB('assets/pine.glb'), loadGLB('assets/tree.glb'), loadGLB('assets/bush.glb'), loadGLB('assets/house.glb'), loadGLB('assets/crane.glb'),
-    loadTex('assets/tex_rice.jpg'), loadTex('assets/tex_grass.jpg'), loadTex('assets/tex_earth.jpg'), loadTex('assets/tex_water.jpg', { srgb: false }),
-    Promise.resolve(null), loadJSON('assets/clouds.json'), loadTex('assets/mountains.png', { repeat: false, aniso: 4 }),
+    loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/girl.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/kite.glb'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/kite_tex.jpg', { repeat: false, aniso: 8 }),
+    loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/turbine_tower.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/turbine_rotor.glb'),
+    loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/pine.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/tree.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/bush.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/house.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/crane.glb'),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/tex_rice.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/tex_grass.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/tex_earth.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/tex_water.jpg', { srgb: false }),
+    Promise.resolve(null), loadJSON('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/clouds.json'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/mountains.png', { repeat: false, aniso: 4 }),
     preloadAudio(),
   ]);
   if (mtnTex) {
     mtnTex.wrapS = THREE.MirroredRepeatWrapping; mtnTex.wrapT = THREE.ClampToEdgeWrapping; mtnTex.needsUpdate = true;
     mtnMat.uniforms.tMtn.value = mtnTex; mountains.visible = true;
   }
-  const cloudTex = cloudList && cloudList.length ? await Promise.all(cloudList.map((f) => loadTex('assets/' + f, { repeat: false, aniso: 4 }))) : [];
+  const cloudTex = cloudList && cloudList.length ? await Promise.all(cloudList.map((f) => loadTex('https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/game/assets/' + f, { repeat: false, aniso: 4 }))) : [];
   // fallbacks keep the game running if an asset is missing
   const flat = (hex) => { const d = new Uint8Array([(hex >> 16) & 255, (hex >> 8) & 255, hex & 255, 255]); const t = new THREE.DataTexture(d, 1, 1); t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t; };
   terrainUniforms.tRice.value = rice || flat(0xd8c24a);
@@ -2332,6 +2332,6 @@ async function boot() {
 boot().catch((e) => { console.error(e); window.__errors.push('boot: ' + e.message); });
 requestAnimationFrame(frame);
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/kite-rider/brand/gamepad.js"></script>
 </body>
 </html>

@@ -49,13 +49,13 @@
   <div id="veil"></div>
   <div id="loading"><i></i></div>
   <div id="title" class="fade hidden">
-    <img src="assets/title.png" alt="Mirror Sea">
+    <img src="https://cdn.cloudbear.cloud/v2g/gallery/mirror-sea/game/assets/title.png" alt="Mirror Sea">
     <div class="press">press any key</div>
     <div class="keys">WASD / arrows walk &nbsp;·&nbsp; shift run &nbsp;·&nbsp; space leap &nbsp;·&nbsp; Q E turn &nbsp;·&nbsp; or hold the mouse</div>
   </div>
   <div id="memories" class="fade hidden"></div>
   <div id="end" class="fade hidden">
-    <img src="assets/title.png" alt="Mirror Sea">
+    <img src="https://cdn.cloudbear.cloud/v2g/gallery/mirror-sea/game/assets/title.png" alt="Mirror Sea">
     <div class="press">press any key to walk again</div>
   </div>
   <div id="mute" class="fade hidden">M · sound</div>
@@ -162,13 +162,13 @@ const manager = new THREE.LoadingManager();
 manager.onProgress = (_u, l, t) => { $('loading').firstElementChild.style.width = (100 * l / t).toFixed(0) + '%'; };
 const texLoader = new THREE.TextureLoader(manager);
 const gltfLoader = new GLTFLoader(manager);
-const loadTex = (f, { srgb = true, repeat = false, mips = true } = {}) => new Promise((res) => texLoader.load('assets/' + f, (t) => {
+const loadTex = (f, { srgb = true, repeat = false, mips = true } = {}) => new Promise((res) => texLoader.load('https://cdn.cloudbear.cloud/v2g/gallery/mirror-sea/game/assets/' + f, (t) => {
   if (srgb) t.colorSpace = THREE.SRGBColorSpace;
   if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
   t.generateMipmaps = mips; t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   res(t);
 }, undefined, () => { console.warn('missing texture', f); res(null); }));
-const loadGLB = (f) => new Promise((res) => gltfLoader.load('assets/' + f, res, undefined, (e) => { console.warn('missing model', f, e); res(null); }));
+const loadGLB = (f) => new Promise((res) => gltfLoader.load('https://cdn.cloudbear.cloud/v2g/gallery/mirror-sea/game/assets/' + f, res, undefined, (e) => { console.warn('missing model', f, e); res(null); }));
 
 const [skyTex, skyBackTex, hillsTex, meadowTex, ripTex, moteTex, paperTex, boyG, walkG, runG, dogG, houseG, treeG, wagonG, bushG] = await Promise.all([
   loadTex('sky.jpg'), loadTex('sky_back.jpg'), loadTex('hills.png'), loadTex('meadow.jpg', { repeat: true }), loadTex('ripples.png', { srgb: false }),
@@ -836,7 +836,7 @@ function audioInit() {                      // created on the first user gesture
       AUD.master = AUD.ctx.createGain(); AUD.master.gain.value = AUD.muted ? 0 : 0.9; AUD.master.connect(AUD.ctx.destination);
       AUD.musicBus = AUD.ctx.createGain(); AUD.musicBus.gain.value = 0.0001; AUD.musicBus.connect(AUD.master);
       await Promise.all(Object.entries(AUDIO_FILES).map(async ([k, f]) => {
-        try { const r = await fetch('assets/' + f); if (!r.ok) return; AUD.bufs[k] = await AUD.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('audio', f, e); }
+        try { const r = await fetch('https://cdn.cloudbear.cloud/v2g/gallery/mirror-sea/game/assets/' + f); if (!r.ok) return; AUD.bufs[k] = await AUD.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { console.warn('audio', f, e); }
       }));
     } catch (e) { console.warn('no audio', e); }
   })();
@@ -1289,6 +1289,6 @@ renderer.setAnimationLoop(() => {
 });
 window.__mirror = { state, boy, islands, camRig, AUD, memoryFound };   // read-only handle for automated checks
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/mirror-sea/brand/gamepad.js"></script>
 </body>
 </html>

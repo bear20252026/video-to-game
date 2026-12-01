@@ -15,7 +15,7 @@
   .overlay { position:fixed; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; transition:opacity .9s ease; pointer-events:none; }
   .hidden { opacity:0 !important; pointer-events:none !important; }
   #loading { background:radial-gradient(ellipse at 50% 40%, #e9f6ff 0%, #bfe0f5 60%, #9ccbec 100%); z-index:30; }
-  #loading .puff { width:120px; height:120px; background:url(assets/ui/icons.png) 0 0/200% 200% no-repeat; animation:bob 2.2s ease-in-out infinite; }
+  #loading .puff { width:120px; height:120px; background:url(https://cdn.cloudbear.cloud/v2g/gallery/cloud-shepherd/game/assets/ui/icons.png) 0 0/200% 200% no-repeat; animation:bob 2.2s ease-in-out infinite; }
   #bar { margin-top:22px; width:min(300px,60vw); height:10px; border-radius:6px; background:rgba(255,255,255,.55); overflow:hidden; box-shadow:inset 0 1px 3px rgba(40,90,140,.25); }
   #bar > i { display:block; height:100%; width:0%; background:linear-gradient(90deg,#ffffff,#e6f3ff); border-radius:6px; transition:width .25s ease; }
   #title { z-index:20; background:linear-gradient(180deg, rgba(190,225,248,.0) 0%, rgba(190,225,248,.0) 55%, rgba(120,175,220,.28) 100%); }
@@ -24,10 +24,10 @@
   .keys { margin-top:2.2vh; display:flex; gap:10px 22px; flex-wrap:wrap; justify-content:center; max-width:92vw; font-size:15px; font-weight:500; color:#fff; text-shadow:0 1px 4px rgba(20,60,110,.55); }
   kbd { display:inline-block; min-width:16px; padding:2px 7px; margin:0 1px; border-radius:7px; background:rgba(255,255,255,.92); color:var(--ink); font:600 13px 'Fredoka',sans-serif; box-shadow:0 2px 0 rgba(40,80,130,.35); text-shadow:none; text-align:center; }
   #hud { position:fixed; top:14px; left:16px; display:flex; gap:8px; z-index:10; transition:opacity .6s; pointer-events:none; }
-  #hud .f { width:54px; height:54px; background:url(assets/ui/icons.png) 100% 0/200% 200% no-repeat; filter:drop-shadow(0 3px 5px rgba(30,70,120,.3)) saturate(.85); opacity:.92; transition:transform .5s cubic-bezier(.3,1.8,.5,1); }
+  #hud .f { width:54px; height:54px; background:url(https://cdn.cloudbear.cloud/v2g/gallery/cloud-shepherd/game/assets/ui/icons.png) 100% 0/200% 200% no-repeat; filter:drop-shadow(0 3px 5px rgba(30,70,120,.3)) saturate(.85); opacity:.92; transition:transform .5s cubic-bezier(.3,1.8,.5,1); }
   #hud .f.done { background-position:0 100%; transform:scale(1.12); opacity:1; }
   #hint { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); z-index:10; width:max-content; max-width:calc(100vw - 32px); text-align:center; font-size:14px; font-weight:500; color:#fff; text-shadow:0 1px 4px rgba(20,60,110,.6); transition:opacity 1.2s; pointer-events:none; }
-  #arrow { position:fixed; width:46px; height:46px; margin:-23px 0 0 -23px; z-index:9; background:url(assets/ui/icons.png) 100% 100%/200% 200% no-repeat; filter:drop-shadow(0 2px 4px rgba(30,70,120,.35)); transition:opacity .4s; pointer-events:none; }
+  #arrow { position:fixed; width:46px; height:46px; margin:-23px 0 0 -23px; z-index:9; background:url(https://cdn.cloudbear.cloud/v2g/gallery/cloud-shepherd/game/assets/ui/icons.png) 100% 100%/200% 200% no-repeat; filter:drop-shadow(0 2px 4px rgba(30,70,120,.35)); transition:opacity .4s; pointer-events:none; }
   #win { z-index:20; background:radial-gradient(ellipse at 50% 45%, rgba(255,255,255,.18), rgba(140,190,235,.25)); }
   #win .time { margin-top:1.2vh; font-size:26px; font-weight:700; color:#fff; text-shadow:0 2px 8px rgba(20,60,110,.5); }
   #touch { position:fixed; inset:0; z-index:8; display:none; }
@@ -50,7 +50,7 @@
 <div id="loading" class="overlay"><div class="puff"></div><div id="bar"><i></i></div></div>
 
 <div id="title" class="overlay hidden">
-  <img class="logo" src="assets/ui/logo.png" alt="Cloud Shepherd">
+  <img class="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/cloud-shepherd/game/assets/ui/logo.png" alt="Cloud Shepherd">
   <div class="start">Click or press Enter</div>
   <div class="keys">
     <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / <kbd>&uarr;</kbd><kbd>&larr;</kbd><kbd>&darr;</kbd><kbd>&rarr;</kbd> marcher</span>
@@ -65,7 +65,7 @@
 <div id="arrow" class="hidden"></div>
 
 <div id="win" class="overlay hidden">
-  <img class="logo" src="assets/ui/logo.png" alt="Cloud Shepherd">
+  <img class="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/cloud-shepherd/game/assets/ui/logo.png" alt="Cloud Shepherd">
   <div class="time" id="wintime"></div>
   <div class="start">Enter to play again</div>
 </div>
@@ -199,14 +199,14 @@ try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC
 
 async function loadAll() {
   const jobs = [];
-  for (const [k, f] of Object.entries(MODEL_FILES)) jobs.push(gltfLoader.loadAsync(`assets/models/${f}.glb`).then(g => { M[k] = g; }).catch(e => console.warn('model missing', f)));
-  for (const [k, [f, srgb]] of Object.entries(TEX_FILES)) jobs.push(texLoader.loadAsync(`assets/${f}`).then(t => {
+  for (const [k, f] of Object.entries(MODEL_FILES)) jobs.push(gltfLoader.loadAsync(`https://cdn.cloudbear.cloud/v2g/gallery/cloud-shepherd/game/assets/models/${f}.glb`).then(g => { M[k] = g; }).catch(e => console.warn('model missing', f)));
+  for (const [k, [f, srgb]] of Object.entries(TEX_FILES)) jobs.push(texLoader.loadAsync(`https://cdn.cloudbear.cloud/v2g/gallery/cloud-shepherd/game/assets/${f}`).then(t => {
     t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace;
     // ground textures tile with mirroring so their edges always match
     t.wrapS = t.wrapT = ['sky', 'streaks', 'grass', 'soil', 'soilWet'].includes(k) ? THREE.MirroredRepeatWrapping : THREE.ClampToEdgeWrapping;
     t.anisotropy = renderer.capabilities.getMaxAnisotropy(); T[k] = t;
   }).catch(e => console.warn('texture missing', f)));
-  if (AC) for (const [k, f] of Object.entries(SOUND_FILES)) jobs.push(fetch(`assets/audio/${f}`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b)).then(buf => { S[k] = buf; }).catch(e => console.warn('sound missing', f)));
+  if (AC) for (const [k, f] of Object.entries(SOUND_FILES)) jobs.push(fetch(`https://cdn.cloudbear.cloud/v2g/gallery/cloud-shepherd/game/assets/audio/${f}`).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => AC.decodeAudioData(b)).then(buf => { S[k] = buf; }).catch(e => console.warn('sound missing', f)));
   let done = 0; const bar = document.querySelector('#bar > i');
   jobs.forEach(p => p.finally(() => { done++; bar.style.width = (100 * done / jobs.length).toFixed(0) + '%'; }));
   await Promise.all(jobs);

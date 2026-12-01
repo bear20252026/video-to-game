@@ -19,7 +19,7 @@ export class Hud {
     this.bannerEl = document.getElementById('banner');
     this.clock = this.hud.querySelector('.clock');
     this.pips = this.hud.querySelector('.pips');
-    document.getElementById('logo').src = 'assets/tex/logo.webp';
+    document.getElementById('logo').src = 'https://cdn.cloudbear.cloud/v2g/gallery/clockwork-heist/game/assets/tex/logo.webp';
     const slots = document.getElementById('slots');
     this.slotEls = PLAYER_COLORS.map((c, i) => {
       const d = document.createElement('div');

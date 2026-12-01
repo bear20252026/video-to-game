@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Snow Globe</title>
 <meta name="description" content="A tiny figure leaves her snow globe. Turn the world upside down to walk the ceilings and the curved glass sky.">
-<link rel="icon" href="assets/star.webp" type="image/webp">
+<link rel="icon" href="https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/star.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
@@ -58,7 +58,7 @@
 <div id="hud"></div>
 <div id="hint" class="serif"></div>
 <div id="end" class="serif"><div><h2>the snow settles</h2><p id="endstats"></p></div><p>press any key</p></div>
-<img id="edge" src="assets/star.webp" alt="">
+<img id="edge" src="https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/star.webp" alt="">
 <div id="fade"></div>
 <div id="loader"><i></i></div>
 <div id="err"></div>
@@ -126,15 +126,15 @@ const A = { outline: {} };
 const SOLID = ['ground', 'island_wide', 'island_small', 'overhang', 'spire', 'cliff'];
 async function loadAll() {
   const T = {
-    sky: tex('assets/sky.jpg'), far: tex('assets/far.webp'), forest: tex('assets/forest.webp'), fg: tex('assets/fg.webp'),
-    ground: tex('assets/ground.webp'), island_wide: tex('assets/island_wide.webp'), island_small: tex('assets/island_small.webp'),
-    overhang: tex('assets/overhang.webp'), spire: tex('assets/spire.webp'), cliff: tex('assets/cliff.webp'),
-    pine0: tex('assets/pine0.webp'), pine1: tex('assets/pine1.webp'), pine2: tex('assets/pine2.webp'),
-    flakes: tex('assets/flakes.webp'), star: tex('assets/star.webp'), puff: tex('assets/puff.webp'),
-    rock: tex('assets/rock.jpg', { repeat: true }), paper: tex('assets/paper.jpg', { srgb: false, repeat: true }),
+    sky: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/sky.jpg'), far: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/far.webp'), forest: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/forest.webp'), fg: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/fg.webp'),
+    ground: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/ground.webp'), island_wide: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/island_wide.webp'), island_small: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/island_small.webp'),
+    overhang: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/overhang.webp'), spire: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/spire.webp'), cliff: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/cliff.webp'),
+    pine0: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/pine0.webp'), pine1: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/pine1.webp'), pine2: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/pine2.webp'),
+    flakes: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/flakes.webp'), star: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/star.webp'), puff: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/puff.webp'),
+    rock: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/rock.jpg', { repeat: true }), paper: tex('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/paper.jpg', { srgb: false, repeat: true }),
   };
-  const O = {}; for (const k of SOLID) O[k] = getJSON(`assets/${k}.json`);
-  const G = { girl: getGLB('assets/girl.glb'), globe: getGLB('assets/globe.glb') };
+  const O = {}; for (const k of SOLID) O[k] = getJSON(`https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/${k}.json`);
+  const G = { girl: getGLB('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/girl.glb'), globe: getGLB('https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/globe.glb') };
   for (const k in T) A[k] = await T[k];
   for (const k in O) A.outline[k] = await O[k];
   A.girl = await G.girl; A.globe = await G.globe;
@@ -622,7 +622,7 @@ function updateSparks(dt) {
 
 // ============================================================ audio (fal-generated music & sfx)
 const AUDIO = { ctx: null, master: null, music: null, musicGain: null, buf: {}, started: false };
-const SOUNDS = { music: 'assets/music.mp3', flip: 'assets/sfx_flip.mp3', land: 'assets/sfx_land.mp3', chime: 'assets/sfx_chime.mp3', glass: 'assets/sfx_glass.mp3', step: 'assets/sfx_step.mp3', end: 'assets/sfx_end.mp3' };
+const SOUNDS = { music: 'https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/music.mp3', flip: 'https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/sfx_flip.mp3', land: 'https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/sfx_land.mp3', chime: 'https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/sfx_chime.mp3', glass: 'https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/sfx_glass.mp3', step: 'https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/sfx_step.mp3', end: 'https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/sfx_end.mp3' };
 function audioInit() {
   if (AUDIO.ctx) { if (AUDIO.ctx.state === 'suspended') AUDIO.ctx.resume(); return; }
   const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -1052,7 +1052,7 @@ function setupFlakes() {
     FLAKES.push({ x, y, g, core, halo, got: false, ph: i * 1.7, ox: x, oy: y, vx: 0, vy: 0 });
   });
   const hud = $('hud'); hud.innerHTML = '';
-  for (let i = 0; i < FLAKES.length; i++) { const im = document.createElement('img'); im.src = 'assets/star.webp'; im.alt = ''; hud.appendChild(im); }
+  for (let i = 0; i < FLAKES.length; i++) { const im = document.createElement('img'); im.src = 'https://cdn.cloudbear.cloud/v2g/gallery/snow-globe/game/assets/star.webp'; im.alt = ''; hud.appendChild(im); }
 }
 function collect(f) {
   f.got = true; collected++;

@@ -278,24 +278,24 @@ function tex(url, { srgb = true, repeat = false, aniso = 4 } = {}) {
   return t;
 }
 const T = {
-  skyA: tex('assets/sky.jpg'),
-  skyB: tex('assets/sky_storm.jpg'),
-  nrm: tex('assets/water_normal.png', { srgb: false, repeat: true, aniso: 8 }),
-  foam: tex('assets/foam.jpg', { srgb: false, repeat: true, aniso: 8 }),
-  spray: tex('assets/fx_spray.png', { srgb: false }),
-  bolt: tex('assets/fx_lightning.png', { srgb: false }),
-  orb: tex('assets/orb.png'),
+  skyA: tex('https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/sky.jpg'),
+  skyB: tex('https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/sky_storm.jpg'),
+  nrm: tex('https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/water_normal.png', { srgb: false, repeat: true, aniso: 8 }),
+  foam: tex('https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/foam.jpg', { srgb: false, repeat: true, aniso: 8 }),
+  spray: tex('https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/fx_spray.png', { srgb: false }),
+  bolt: tex('https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/fx_lightning.png', { srgb: false }),
+  orb: tex('https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/orb.png'),
 };
 U.uSkyA.value = T.skyA; U.uSkyB.value = T.skyB; U.uNrm.value = T.nrm; U.uFoam.value = T.foam;
-$('logo').src = 'assets/logo.png';
+$('logo').src = 'https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/logo.png';
 
 const models = {};
 function loadModel(name, url) {
   gltfLoader.load(url, (g) => { models[name] = g.scene; }, undefined, () => { models[name] = null; });
 }
-loadModel('surfer', 'assets/surfer.glb');
-loadModel('buoy', 'assets/buoy.glb');
-loadModel('rock', 'assets/rock.glb');
+loadModel('surfer', 'https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/surfer.glb');
+loadModel('buoy', 'https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/buoy.glb');
+loadModel('rock', 'https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/rock.glb');
 
 // ============================================================================
 //  Sky dome
@@ -755,7 +755,7 @@ async function initAudio() {
     const names = ['music', 'ocean', 'thunder', 'splash', 'orb', 'whoosh'];
     await Promise.all(names.map(async (n) => {
       try {
-        const r = await fetch(`assets/sfx_${n}.mp3`); if (!r.ok) return;
+        const r = await fetch(`https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/game/assets/sfx_${n}.mp3`); if (!r.ok) return;
         audio.buf[n] = await audio.ctx.decodeAudioData(await r.arrayBuffer());
       } catch (e) { /* optional */ }
     }));
@@ -1580,6 +1580,6 @@ manager.onLoad = () => {
 };
 frame();
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/storm-surfer/brand/gamepad.js"></script>
 </body>
 </html>

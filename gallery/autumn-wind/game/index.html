@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Autumn Wind</title>
-<link rel="icon" type="image/png" href="assets/ui/leaf.png">
+<link rel="icon" type="image/png" href="https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/ui/leaf.png">
 <style>
   :root { --cream:#fff6e4; --ink:#3b2a1f; }
   html, body { margin:0; height:100%; overflow:hidden; background:#e7d8b6; }
@@ -67,13 +67,13 @@
 <body>
 <div id="loading"><div>autumn wind</div><div class="bar"><div class="fill" id="loadfill"></div></div></div>
 <div id="title" class="hide">
-  <img id="titleimg" src="assets/title.webp" alt="Autumn Wind">
+  <img id="titleimg" src="https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/title.webp" alt="Autumn Wind">
   <div class="hint" id="hint">Hold <b>Space</b> / <b>click</b> to leap, keep holding to glide on your leaves · <b>&darr;</b> to dive<br>
     gather the drifting leaves, wake the sleeping trees, carry autumn to the great tree</div>
   <div class="press" id="press">press space</div>
 </div>
 <div id="hud" class="hide">
-  <div id="leafbox"><img id="leaficon" src="assets/ui/leaf.png" alt=""><span id="leafcount">0</span></div>
+  <div id="leafbox"><img id="leaficon" src="https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/ui/leaf.png" alt=""><span id="leafcount">0</span></div>
   <div id="treebox"></div>
   <div id="progress"><div id="progfill"></div><div id="progdot"></div></div>
 </div>
@@ -178,29 +178,29 @@ function loadGLB(url) { toLoad++; return new Promise((res) => gltfLoader.load(ur
 function loadBin(url) { return fetch(url).then(r => r.ok ? r.arrayBuffer() : null).catch(() => null); }   // audio streams in the background
 
 const ASSET = {
-  sky: ['assets/sky.jpg', { mirror: true }], far: ['assets/far_hills.webp', { mirror: true }],
-  grass: ['assets/tex_grass.jpg', { wrap: true }], earth: ['assets/tex_earth.jpg', { wrap: true }],
-  leaves: ['assets/leaves_atlas.webp', {}], paper: ['assets/paper.jpg', { wrap: true }],
-  tree1: ['assets/sprites/tree_1.webp', {}], tree2: ['assets/sprites/tree_2.webp', {}], tree3: ['assets/sprites/tree_3.webp', {}],
-  bushGold: ['assets/sprites/bush_gold.webp', {}], bushAmber: ['assets/sprites/bush_amber.webp', {}], bushOrange: ['assets/sprites/bush_orange.webp', {}],
-  grassA: ['assets/sprites/grass_a.webp', {}], grassB: ['assets/sprites/grass_b.webp', {}],
-  bare: ['assets/sprites/tree_bare.webp', {}], bloom: ['assets/sprites/tree_bloom.webp', {}],
-  greatBare: ['assets/sprites/great_bare.webp', {}], greatBloom: ['assets/sprites/great_bloom.webp', {}],
-  canopyBand: ['assets/sprites/canopy_band.webp', {}], canopyEnd: ['assets/sprites/canopy_end.webp', {}],
-  ceiling: ['assets/sprites/canopy_ceiling.webp', { wrapX: true }], ceilingEnd: ['assets/sprites/canopy_ceiling_end.webp', {}],
-  fgStrip: ['assets/sprites/fg_strip.webp', { wrapX: true }],
-  stroke1: ['assets/fx/stroke_1.png', {}], stroke2: ['assets/fx/stroke_2.png', {}], stroke3: ['assets/fx/stroke_3.png', {}],
-  glow: ['assets/fx/glow.png', {}], sparkle: ['assets/fx/sparkle.png', {}], swirl: ['assets/fx/swirl.png', {}], scarf: ['assets/scarf.webp', {}],
+  sky: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sky.jpg', { mirror: true }], far: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/far_hills.webp', { mirror: true }],
+  grass: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/tex_grass.jpg', { wrap: true }], earth: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/tex_earth.jpg', { wrap: true }],
+  leaves: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/leaves_atlas.webp', {}], paper: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/paper.jpg', { wrap: true }],
+  tree1: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/tree_1.webp', {}], tree2: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/tree_2.webp', {}], tree3: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/tree_3.webp', {}],
+  bushGold: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/bush_gold.webp', {}], bushAmber: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/bush_amber.webp', {}], bushOrange: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/bush_orange.webp', {}],
+  grassA: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/grass_a.webp', {}], grassB: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/grass_b.webp', {}],
+  bare: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/tree_bare.webp', {}], bloom: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/tree_bloom.webp', {}],
+  greatBare: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/great_bare.webp', {}], greatBloom: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/great_bloom.webp', {}],
+  canopyBand: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/canopy_band.webp', {}], canopyEnd: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/canopy_end.webp', {}],
+  ceiling: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/canopy_ceiling.webp', { wrapX: true }], ceilingEnd: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/canopy_ceiling_end.webp', {}],
+  fgStrip: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/sprites/fg_strip.webp', { wrapX: true }],
+  stroke1: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/fx/stroke_1.png', {}], stroke2: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/fx/stroke_2.png', {}], stroke3: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/fx/stroke_3.png', {}],
+  glow: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/fx/glow.png', {}], sparkle: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/fx/sparkle.png', {}], swirl: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/fx/swirl.png', {}], scarf: ['https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/scarf.webp', {}],
 };
-const SOUNDS = { music: 'assets/audio/music.mp3', wind: 'assets/audio/wind.mp3', chime: 'assets/audio/chime.mp3', bloom: 'assets/audio/bloom.mp3',
-  jump: 'assets/audio/jump.mp3', land: 'assets/audio/land.mp3', stumble: 'assets/audio/stumble.mp3', gust: 'assets/audio/gust.mp3', finale: 'assets/audio/finale.mp3' };
+const SOUNDS = { music: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/music.mp3', wind: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/wind.mp3', chime: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/chime.mp3', bloom: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/bloom.mp3',
+  jump: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/jump.mp3', land: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/land.mp3', stumble: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/stumble.mp3', gust: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/gust.mp3', finale: 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/audio/finale.mp3' };
 
 const T = {}; const GLB = {}; const SND = {};
 async function loadAll() {
   const jobs = [];
   for (const [k, [u, o]] of Object.entries(ASSET)) jobs.push(loadTex(u, o).then(t => T[k] = t));
-  jobs.push(loadGLB('assets/child.glb').then(g => GLB.child = g));
-  jobs.push(loadGLB('assets/rock_a.glb').then(g => GLB.rockA = g));
+  jobs.push(loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/child.glb').then(g => GLB.child = g));
+  jobs.push(loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/rock_a.glb').then(g => GLB.rockA = g));
   for (const [k, u] of Object.entries(SOUNDS)) SND[k] = loadBin(u);          // not awaited: the game starts before the music arrives
   await Promise.all(jobs);
 }
@@ -1491,11 +1491,11 @@ function updateAudio() {
 const $ = (id) => document.getElementById(id);
 function buildTreeHud() {
   const box = $('treebox'); box.innerHTML = '';
-  for (let i = 0; i < CFG.N_TREES; i++) { const im = document.createElement('img'); im.src = 'assets/ui/tree_bare.png'; im.dataset.i = i; box.appendChild(im); }
+  for (let i = 0; i < CFG.N_TREES; i++) { const im = document.createElement('img'); im.src = 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/ui/tree_bare.png'; im.dataset.i = i; box.appendChild(im); }
 }
 function markTreeHud(i, on) {
   const im = $('treebox').children[i]; if (!im) return;
-  if (on) { im.src = 'assets/ui/tree_bloom.png'; im.classList.add('on'); } else im.classList.add('miss');
+  if (on) { im.src = 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/ui/tree_bloom.png'; im.classList.add('on'); } else im.classList.add('miss');
 }
 let hudLeaves = -1;
 function pulseLeafHud(bad) { const b = $('leafbox'); b.classList.add('bump'); setTimeout(() => b.classList.remove('bump'), 120); if (bad) { b.classList.add('low'); setTimeout(() => b.classList.remove('low'), 600); } }
@@ -1521,7 +1521,7 @@ function showEnd() {
   S.state = 'end';
   $('endtrees').textContent = S.trees; $('endleaves').textContent = S.delivered;
   const row = $('endtreerow'); row.innerHTML = '';
-  for (const t of world.trees) { const im = document.createElement('img'); im.src = t.state === 1 ? 'assets/ui/tree_bloom.png' : 'assets/ui/tree_bare.png'; if (t.state !== 1) im.className = 'off'; row.appendChild(im); }
+  for (const t of world.trees) { const im = document.createElement('img'); im.src = t.state === 1 ? 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/ui/tree_bloom.png' : 'https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/game/assets/ui/tree_bare.png'; if (t.state !== 1) im.className = 'off'; row.appendChild(im); }
   $('end').classList.remove('hide'); $('hud').classList.add('hide');
   S.endShownAt = S.time;
 }
@@ -1686,6 +1686,6 @@ function autoPilot() {
   console.log('ready', { crests: COURSE.crests.length, greatX: COURSE.greatX.toFixed(0), picks: world.picks.length, gusts: world.gusts.length, rocks: world.rocks.filter(r => r.solid).length });
 })();
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/autumn-wind/brand/gamepad.js"></script>
 </body>
 </html>

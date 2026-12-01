@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Paper Dragon</title>
-<link rel="icon" href="assets/ui/head.png">
+<link rel="icon" href="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/head.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&display=swap" rel="stylesheet">
@@ -72,23 +72,23 @@
 <body>
 <div id="view"></div>
 <div id="hud" class="layer">
-  <div class="leaves txt"><img src="assets/ui/leaf.png" alt=""><span id="leafN">0</span><span class="mult" id="mult">x2</span></div>
-  <div class="prog"><i style="left:27%"></i><i style="left:58%"></i><i style="left:91%"></i><img id="progHead" src="assets/ui/head.png" alt=""></div>
-  <div class="hearts" id="hearts"><img src="assets/ui/lantern.png" alt=""><img src="assets/ui/lantern.png" alt=""><img src="assets/ui/lantern.png" alt=""></div>
+  <div class="leaves txt"><img src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/leaf.png" alt=""><span id="leafN">0</span><span class="mult" id="mult">x2</span></div>
+  <div class="prog"><i style="left:27%"></i><i style="left:58%"></i><i style="left:91%"></i><img id="progHead" src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/head.png" alt=""></div>
+  <div class="hearts" id="hearts"><img src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/lantern.png" alt=""><img src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/lantern.png" alt=""><img src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/lantern.png" alt=""></div>
 </div>
 <div id="toast" class="txt"></div>
 <div id="pops"></div>
 <div id="hint" class="txt">Stick / &uarr; &darr; &nbsp;fly &nbsp;&middot;&nbsp; hold A / Space &nbsp;rise</div>
 <div id="title" class="layer" style="opacity:0">
   <div class="best txt" id="bestT"></div>
-  <img src="assets/ui/title.png" alt="Paper Dragon">
+  <img src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/title.png" alt="Paper Dragon">
   <div class="press txt">PRESS START</div>
   <div class="ctrl txt">Stick / D-pad / &uarr; &darr; &nbsp;fly &nbsp;&middot;&nbsp; A / Space &nbsp;rise &nbsp;&middot;&nbsp; Start / Enter &nbsp;play</div>
 </div>
 <div id="pause" class="layer txt">PAUSED</div>
 <div id="endscr" class="layer">
   <h1 class="txt" id="endT">WELL FLOWN</h1>
-  <div class="stars" id="stars"><img src="assets/ui/lantern.png" alt=""><img src="assets/ui/lantern.png" alt=""><img src="assets/ui/lantern.png" alt=""></div>
+  <div class="stars" id="stars"><img src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/lantern.png" alt=""><img src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/lantern.png" alt=""><img src="https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/ui/lantern.png" alt=""></div>
   <div class="stats txt" id="stats"></div>
   <div class="press txt">PRESS START</div>
 </div>
@@ -1694,7 +1694,7 @@ async function loadAudio(onOne) {
   AU.sfxG = AU.ctx.createGain(); AU.sfxG.gain.value = 0.85; AU.sfxG.connect(AU.master);
   AU.windG = AU.ctx.createGain(); AU.windG.gain.value = 0; AU.windG.connect(AU.master);
   await Promise.all(AUDIO_FILES.map(async (n) => {
-    try { const r = await fetch(`assets/audio/${n}.mp3`); AU.bufs[n] = await AU.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { /* missing sound: stay silent */ }
+    try { const r = await fetch(`https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/audio/${n}.mp3`); AU.bufs[n] = await AU.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { /* missing sound: stay silent */ }
     onOne && onOne();
   }));
 }
@@ -2133,17 +2133,17 @@ function frame(now) {
 async function boot() {
   let audioDone = 0;
   const texJobs = [
-    loadTex('rock', 'assets/tex/rock.jpg', { repeat: true }), loadTex('grass', 'assets/tex/grass.jpg', { repeat: true }),
-    loadTex('scales', 'assets/tex/scales.jpg', { repeat: true }), loadTex('bark', 'assets/tex/bark.jpg', { repeat: true }),
-    loadTex('sky', 'assets/tex/sky.jpg'), loadTex('canyon', 'assets/tex/canyon.png'), loadTex('mist', 'assets/tex/mist.jpg', { srgb: false }),
-    loadTex('fin', 'assets/sprites/fin.png', { repeat: true }), loadTex('tail', 'assets/sprites/tail.png'),
-    loadTex('leaf0', 'assets/sprites/leaf0.png'), loadTex('leaf1', 'assets/sprites/leaf1.png'), loadTex('leaf2', 'assets/sprites/leaf2.png'), loadTex('leaf3', 'assets/sprites/leaf3.png'),
-    loadTex('scrap0', 'assets/sprites/scrap0.png'),
+    loadTex('rock', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/tex/rock.jpg', { repeat: true }), loadTex('grass', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/tex/grass.jpg', { repeat: true }),
+    loadTex('scales', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/tex/scales.jpg', { repeat: true }), loadTex('bark', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/tex/bark.jpg', { repeat: true }),
+    loadTex('sky', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/tex/sky.jpg'), loadTex('canyon', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/tex/canyon.png'), loadTex('mist', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/tex/mist.jpg', { srgb: false }),
+    loadTex('fin', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/sprites/fin.png', { repeat: true }), loadTex('tail', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/sprites/tail.png'),
+    loadTex('leaf0', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/sprites/leaf0.png'), loadTex('leaf1', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/sprites/leaf1.png'), loadTex('leaf2', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/sprites/leaf2.png'), loadTex('leaf3', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/sprites/leaf3.png'),
+    loadTex('scrap0', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/sprites/scrap0.png'),
   ];
   const glbJobs = [
-    loadGLB('girl', 'assets/models/girl.glb'), loadGLB('head', 'assets/models/dragon_head.glb'), loadGLB('legs', 'assets/models/dragon_legs.glb'),
-    loadGLB('boulder', 'assets/models/boulder.glb'), loadGLB('shrub', 'assets/models/shrub.glb'), loadGLB('arch', 'assets/models/arch.glb'),
-    loadGLB('spire', 'assets/models/spire.glb'), loadGLB('lantern', 'assets/models/lantern.glb'),
+    loadGLB('girl', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/models/girl.glb'), loadGLB('head', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/models/dragon_head.glb'), loadGLB('legs', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/models/dragon_legs.glb'),
+    loadGLB('boulder', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/models/boulder.glb'), loadGLB('shrub', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/models/shrub.glb'), loadGLB('arch', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/models/arch.glb'),
+    loadGLB('spire', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/models/spire.glb'), loadGLB('lantern', 'https://cdn.cloudbear.cloud/v2g/gallery/paper-dragon/game/assets/models/lantern.glb'),
   ];
   await Promise.all([...texJobs, ...glbJobs, loadAudio(() => { audioDone++; })]);
   A.scales.repeat.set(1, 1);

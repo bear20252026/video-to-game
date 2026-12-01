@@ -171,7 +171,7 @@ const TEX = {};
 let MAN = null;
 function loadTex(file) {
   if (TEX[file]) return TEX[file];
-  TEX[file] = new Promise((res, rej) => texLoader.load('assets/' + file, t => {
+  TEX[file] = new Promise((res, rej) => texLoader.load('https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/' + file, t => {
     t.colorSpace = THREE.NoColorSpace;
     t.premultiplyAlpha = true;
     t.anisotropy = 4;
@@ -550,7 +550,7 @@ const fox = {
   scarf: null,
 };
 async function buildFox() {
-  const gltf = await new GLTFLoader().loadAsync('assets/fox.glb');
+  const gltf = await new GLTFLoader().loadAsync('https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/fox.glb');
   const mesh = gltf.scene.getObjectByProperty('isMesh', true);
   const mat = mesh.material;
   if (mat.map) { mat.map.colorSpace = THREE.NoColorSpace; mat.map.anisotropy = 4; mat.map.needsUpdate = true; }
@@ -1107,7 +1107,7 @@ function unlockAudio() {
     AUD.master = AUD.ctx.createGain(); AUD.master.gain.value = 0.9; AUD.master.connect(AUD.ctx.destination);
     const list = (MAN && MAN.audio) || {};
     for (const [k, f] of Object.entries(list)) {
-      fetch('assets/' + f).then(r => r.arrayBuffer()).then(b => AUD.ctx.decodeAudioData(b)).then(buf => {
+      fetch('https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/' + f).then(r => r.arrayBuffer()).then(b => AUD.ctx.decodeAudioData(b)).then(buf => {
         AUD.buf[k] = buf;
         if (k === 'music') startMusic();
       }).catch(() => {});
@@ -1714,7 +1714,7 @@ addEventListener('resize', onResize);
    ========================================================================= */
 async function boot() {
   requestAnimationFrame(frame);
-  MAN = await fetch('assets/manifest.json').then(r => r.json());
+  MAN = await fetch('https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/manifest.json').then(r => r.json());
   const files = new Set();
   const collect = o => { if (!o) return; if (Array.isArray(o)) o.forEach(collect); else if (typeof o === 'object') { if (o.file) files.add(o.file); else Object.values(o).forEach(collect); } };
   collect([MAN.strokes, MAN.fx, MAN.rocks, MAN.pines, MAN.bg, MAN.fg, MAN.far, MAN.ui, MAN.paper]);
@@ -1749,11 +1749,11 @@ async function boot() {
   post.mat.uniforms.tBlot.value = SPR.fx.find(f => f.kind === 'blot').tex;
   // UI images (all fal generated)
   const logo = document.querySelector('#title img.logo');
-  if (U.title) logo.src = 'assets/' + U.title.file; else logo.remove();
-  document.querySelector('#ink .bg').src = document.querySelector('#ink .fill img').src = 'assets/' + MAN.strokes[2].file;
-  document.querySelector('#drops img').src = 'assets/' + MAN.fx.find(f => f.kind === 'bead').file;
-  if (U.seal) { ui.seal.src = 'assets/' + U.seal.file; ui.over.querySelector('img').src = 'assets/' + U.seal.file; }
-  for (let i = 0; i < CFG.lives; i++) { const im = document.createElement('img'); im.src = 'assets/' + (U.icon ? U.icon.file : MAN.fx[1].file); ui.lives.appendChild(im); }
+  if (U.title) logo.src = 'https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/' + U.title.file; else logo.remove();
+  document.querySelector('#ink .bg').src = document.querySelector('#ink .fill img').src = 'https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/' + MAN.strokes[2].file;
+  document.querySelector('#drops img').src = 'https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/' + MAN.fx.find(f => f.kind === 'bead').file;
+  if (U.seal) { ui.seal.src = 'https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/' + U.seal.file; ui.over.querySelector('img').src = 'https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/' + U.seal.file; }
+  for (let i = 0; i < CFG.lives; i++) { const im = document.createElement('img'); im.src = 'https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/game/assets/' + (U.icon ? U.icon.file : MAN.fx[1].file); ui.lives.appendChild(im); }
   buildLayers();
   newRun();
   S.mode = 'title'; S.titleAt = performance.now();
@@ -1774,6 +1774,6 @@ async function boot() {
 }
 boot().catch(err => { console.error(err); document.querySelector('#title .press').textContent = 'failed to load: ' + err.message; document.querySelector('#title .press').classList.remove('hidden'); });
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/ink-fox/brand/gamepad.js"></script>
 </body>
 </html>

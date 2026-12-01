@@ -162,8 +162,8 @@ function loadGLB(url) {
 const AudioCtx = window.AudioContext || window.webkitAudioContext;
 const audio = { ctx: null, master: null, buffers: {}, loops: {}, ready: false, muted: false };
 const AUDIO_FILES = {
-  music: 'assets/music.mp3', sand: 'assets/sfx_sand_loop.mp3', call: 'assets/sfx_call_loop.mp3',
-  chime: 'assets/sfx_chime.mp3', step: 'assets/sfx_step.mp3', ascend: 'assets/sfx_ascend.mp3', turn: 'assets/sfx_turn.mp3',
+  music: 'https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/music.mp3', sand: 'https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/sfx_sand_loop.mp3', call: 'https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/sfx_call_loop.mp3',
+  chime: 'https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/sfx_chime.mp3', step: 'https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/sfx_step.mp3', ascend: 'https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/sfx_ascend.mp3', turn: 'https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/sfx_turn.mp3',
 };
 function initAudio() {
   if (audio.ctx || !AudioCtx) return;
@@ -690,11 +690,11 @@ let world = null;
 async function build() {
   const [skyTex, sandTex, paperTex, fxTex, scarfTex, cliffTex, ridgeTex, rkBoulder, rkCluster, rkLedge, rkPillar,
     lfDarkA, lfDarkB, lfGoldA, lfGoldB, wanderer, rock3d] = await Promise.all([
-    loadTex('assets/bg_sky.jpg'), loadTex('assets/sand.jpg'), loadTex('assets/paper.jpg', false), loadTex('assets/fx_atlas.webp'),
-    loadTex('assets/scarf_tex.png'), loadTex('assets/spr_cliff.webp'), loadTex('assets/spr_ridge.webp'),
-    loadTex('assets/spr_rock_boulder.webp'), loadTex('assets/spr_rock_cluster.webp'), loadTex('assets/spr_rock_ledge.webp'), loadTex('assets/spr_rock_pillar.webp'),
-    loadTex('assets/spr_leaf_dark_a.webp'), loadTex('assets/spr_leaf_dark_b.webp'), loadTex('assets/spr_leaf_gold_a.webp'), loadTex('assets/spr_leaf_gold_b.webp'),
-    loadGLB('assets/wanderer.glb'), loadGLB('assets/rock3d_cluster.glb'),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/bg_sky.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/sand.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/paper.jpg', false), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/fx_atlas.webp'),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/scarf_tex.png'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_cliff.webp'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_ridge.webp'),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_rock_boulder.webp'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_rock_cluster.webp'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_rock_ledge.webp'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_rock_pillar.webp'),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_leaf_dark_a.webp'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_leaf_dark_b.webp'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_leaf_gold_a.webp'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/spr_leaf_gold_b.webp'),
+    loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/wanderer.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/hourglass/game/assets/rock3d_cluster.glb'),
   ]);
   sandTex.wrapS = sandTex.wrapT = THREE.RepeatWrapping;
   paperTex.wrapS = paperTex.wrapT = THREE.RepeatWrapping;

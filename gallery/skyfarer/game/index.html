@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <title>Skyfarer</title>
-<link rel="icon" type="image/png" href="assets/icon_bird.png">
+<link rel="icon" type="image/png" href="https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/icon_bird.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&display=swap">
 <style>
@@ -53,20 +53,20 @@
 <canvas id="c" tabindex="0"></canvas>
 <div id="ui">
   <div id="hud">
-    <div class="chip" id="chipCarry"><img src="assets/icon_bird.png" alt=""><span id="carry">0</span></div>
-    <div class="chip" id="chipDeliv"><img src="assets/icon_mailbox.png" alt=""><span id="deliv">0</span><small>/&nbsp;<span id="total">0</span></small></div>
+    <div class="chip" id="chipCarry"><img src="https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/icon_bird.png" alt=""><span id="carry">0</span></div>
+    <div class="chip" id="chipDeliv"><img src="https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/icon_mailbox.png" alt=""><span id="deliv">0</span><small>/&nbsp;<span id="total">0</span></small></div>
   </div>
   <div id="route"></div>
   <div id="title">
-    <img src="assets/logo.png" alt="Skyfarer">
+    <img src="https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/logo.png" alt="Skyfarer">
     <div class="press">Click or press Space</div>
     <div class="keys"><kbd>WASD</kbd> run &nbsp;·&nbsp; <kbd>Shift</kbd> sprint / dive &nbsp;·&nbsp; <kbd>Space</kbd> jump, hold to glide &nbsp;·&nbsp; mouse to look</div>
   </div>
   <div id="loading"><b></b></div>
   <div id="fade"></div>
   <div id="end">
-    <img src="assets/logo.png" alt="">
-    <div class="stats"><span><img src="assets/icon_mailbox.png" alt=""><b id="endDeliv">0</b>&nbsp;/&nbsp;<b id="endTotal">0</b></span><span id="endTime">0:00</span></div>
+    <img src="https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/logo.png" alt="">
+    <div class="stats"><span><img src="https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/icon_mailbox.png" alt=""><b id="endDeliv">0</b>&nbsp;/&nbsp;<b id="endTotal">0</b></span><span id="endTime">0:00</span></div>
     <div class="press">Space to fly again</div>
   </div>
   <div id="mute">M · sound</div>
@@ -1051,21 +1051,21 @@ let sparks, motes, birds;
 const updraftFx = [];
 async function init() {
   const tasks = {
-    boy: loadGLB('assets/boy.glb'),
-    whale: loadGLB('assets/whale.glb'),
-    house_a: loadGLB('assets/house_a.glb'),
-    house_b: loadGLB('assets/house_b.glb'),
-    tree: loadGLB('assets/tree.glb'),
-    mailbox: loadGLB('assets/mailbox.glb'),
-    bird: loadGLB('assets/paper_bird.glb').catch(() => null),
-    sky: loadTex('assets/sky_pano.jpg'),
-    sea: loadTex('assets/cloud_sea.jpg'),
-    puffs: loadTex('assets/cloud_puffs.webp'),
+    boy: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/boy.glb'),
+    whale: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/whale.glb'),
+    house_a: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/house_a.glb'),
+    house_b: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/house_b.glb'),
+    tree: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/tree.glb'),
+    mailbox: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/mailbox.glb'),
+    bird: loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/paper_bird.glb').catch(() => null),
+    sky: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/sky_pano.jpg'),
+    sea: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/cloud_sea.jpg'),
+    puffs: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/cloud_puffs.webp'),
   };
   const R = {};
   await Promise.all(Object.entries(tasks).map(async ([k, p]) => { R[k] = await p; }));
   await Promise.all(['music', 'wind', 'jump', 'land', 'chime', 'flutter', 'whale', 'whoosh', 'collect'].map(async (n) => {
-    try { const r = await fetch(`assets/sfx_${n}.mp3`); if (r.ok) audioBufs[n] = await r.arrayBuffer(); } catch (e) {}
+    try { const r = await fetch(`https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/game/assets/sfx_${n}.mp3`); if (r.ok) audioBufs[n] = await r.arrayBuffer(); } catch (e) {}
   }));
 
   R.whale.scene.traverse((o) => { if (o.isMesh && !A.whaleGeo) { A.whaleGeo = o.geometry; A.whaleMat = o.material; } });
@@ -1647,6 +1647,6 @@ addEventListener('resize', () => {
 
 init().catch((e) => { console.error(e); const l = $('loading'); if (l) l.style.background = '#c44'; });
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/skyfarer/brand/gamepad.js"></script>
 </body>
 </html>

@@ -187,18 +187,18 @@ const input = new Input();
 input.onUserGesture = () => { if (G.mode !== 'loading') audio.resume(); updateSoundHint(); };
 
 const TEX = {
-  sky: 'assets/tex/sky.jpg', mtnFar: 'assets/tex/mountains_far.png', mtnMid: 'assets/tex/mountains_mid.png', snow: 'assets/tex/snow.jpg',
-  star: 'assets/tex/star.png', sparkles: 'assets/tex/sparkles.png', puff: 'assets/tex/puff.png', paper: 'assets/tex/paper.jpg',
+  sky: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/tex/sky.jpg', mtnFar: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/tex/mountains_far.png', mtnMid: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/tex/mountains_mid.png', snow: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/tex/snow.jpg',
+  star: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/tex/star.png', sparkles: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/tex/sparkles.png', puff: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/tex/puff.png', paper: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/tex/paper.jpg',
 };
 const MODELS = {
-  spirit: 'assets/models/spirit.glb', green: 'assets/models/wagon_green.glb', red: 'assets/models/wagon_red.glb', loco: 'assets/models/loco.glb',
-  pine: 'assets/models/pine.glb', rock: 'assets/models/rock.glb', bough: 'assets/models/bough.glb',
+  spirit: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/models/spirit.glb', green: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/models/wagon_green.glb', red: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/models/wagon_red.glb', loco: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/models/loco.glb',
+  pine: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/models/pine.glb', rock: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/models/rock.glb', bough: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/models/bough.glb',
 };
 const SOUNDS = {
-  music: 'assets/audio/music.m4a', train: 'assets/audio/train_loop.wav', catch: 'assets/audio/catch.wav', light: 'assets/audio/light.wav',
-  wagon: 'assets/audio/wagon.wav', jump: 'assets/audio/jump.wav', land: 'assets/audio/land.wav', miss: 'assets/audio/miss.wav',
-  fall: 'assets/audio/fall.wav', respawn: 'assets/audio/respawn.wav', bough: 'assets/audio/bough.wav', wind: 'assets/audio/wind.wav',
-  whistle: 'assets/audio/whistle.wav', win: 'assets/audio/win.wav', dawn: 'assets/audio/dawn.wav', shooting: 'assets/audio/shooting.wav', ui: 'assets/audio/ui.wav',
+  music: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/music.m4a', train: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/train_loop.wav', catch: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/catch.wav', light: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/light.wav',
+  wagon: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/wagon.wav', jump: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/jump.wav', land: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/land.wav', miss: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/miss.wav',
+  fall: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/fall.wav', respawn: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/respawn.wav', bough: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/bough.wav', wind: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/wind.wav',
+  whistle: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/whistle.wav', win: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/win.wav', dawn: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/dawn.wav', shooting: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/shooting.wav', ui: 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/audio/ui.wav',
 };
 
 async function loadAll() {
@@ -294,7 +294,7 @@ const hud = {
     if (G.score !== this.lastScore) { $('score').textContent = G.score.toLocaleString('en-US'); this.lastScore = G.score; }
     if (G.lives !== this.lastLives) {
       const l = $('lives'); l.innerHTML = '';
-      for (let i = 0; i < Math.max(0, G.lives); i++) { const im = document.createElement('img'); im.src = 'assets/ui/spirit.png'; im.alt = ''; l.appendChild(im); }
+      for (let i = 0; i < Math.max(0, G.lives); i++) { const im = document.createElement('img'); im.src = 'https://cdn.cloudbear.cloud/v2g/gallery/starlight-train/game/assets/ui/spirit.png'; im.alt = ''; l.appendChild(im); }
       this.lastLives = G.lives;
     }
     const combo = G.comboT > 0 && G.combo > 1 ? G.combo : 0;

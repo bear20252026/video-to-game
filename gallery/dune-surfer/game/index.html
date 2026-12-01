@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
 <title>Dune Surfer</title>
-<link rel="icon" type="image/png" href="assets/sun.png" />
+<link rel="icon" type="image/png" href="https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/sun.png" />
 <style>
   html,body{margin:0;height:100%;overflow:hidden;background:#24121b;color:#fff3e2;
     font-family:ui-rounded,"SF Pro Rounded","Avenir Next","Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -85,7 +85,7 @@
 <div id="pops"></div>
 
 <div id="title" class="hidden">
-  <img id="logo" src="assets/logo.png" alt="Dune Surfer" />
+  <img id="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/logo.png" alt="Dune Surfer" />
   <div id="logoText">DUNE SURFER</div>
   <div class="tag">Ride the dunes &middot; chase the sunset</div>
   <div class="start" id="startTxt">PRESS SPACE TO RIDE</div>
@@ -1709,8 +1709,8 @@ function archFX(a) {
 
 /* ----------------------------------------------------------------- audio */
 const AUDIO = { ctx: null, buf: {}, master: null, loops: {}, muted: false, ready: false };
-const AUDIO_FILES = { music: 'assets/audio/music.mp3', wind: 'assets/audio/wind.mp3', carve: 'assets/audio/carve.mp3',
-  jump: 'assets/audio/jump.mp3', land: 'assets/audio/land.mp3', crash: 'assets/audio/crash.mp3', chime: 'assets/audio/chime.mp3', trick: 'assets/audio/trick.mp3' };
+const AUDIO_FILES = { music: 'https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/audio/music.mp3', wind: 'https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/audio/wind.mp3', carve: 'https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/audio/carve.mp3',
+  jump: 'https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/audio/jump.mp3', land: 'https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/audio/land.mp3', crash: 'https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/audio/crash.mp3', chime: 'https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/audio/chime.mp3', trick: 'https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/audio/trick.mp3' };
 async function initAudio() {
   if (AUDIO.ctx) { if (AUDIO.ctx.state === 'suspended') AUDIO.ctx.resume(); return; }
   try {
@@ -2243,11 +2243,11 @@ async function boot() {
   }
   if (TEST === 'terrain') { terrainParityTest(); }
   const [skyDay, skyFallback, skyDusk, sunTex, dustTex, ripImg, grassTex, rider, board, cactus, rocks, hoodoo, archG] = await Promise.all([
-    loadTex('assets/sky_day.jpg'), loadTex('assets/sky_panorama.jpg'), loadTex('assets/sky_dusk.jpg'), loadTex('assets/sun.png'),
-    loadTex('assets/dust_sheet.png').then((t) => t ? Object.assign(t, { isAtlas: true }) : loadTex('assets/dust.png')),
-    loadTex('assets/sand_ripples.png', false), loadTex('assets/grass.png'),
-    loadGLB('assets/rider_rigged.glb'), loadGLB('assets/board.glb'), loadGLB('assets/cactus.glb'), loadGLB('assets/rocks.glb'),
-    loadGLB('assets/hoodoo.glb'), loadGLB('assets/arch.glb'),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/sky_day.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/sky_panorama.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/sky_dusk.jpg'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/sun.png'),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/dust_sheet.png').then((t) => t ? Object.assign(t, { isAtlas: true }) : loadTex('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/dust.png')),
+    loadTex('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/sand_ripples.png', false), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/grass.png'),
+    loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/rider_rigged.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/board.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/cactus.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/rocks.glb'),
+    loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/hoodoo.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/dune-surfer/game/assets/arch.glb'),
   ]);
   const skyT = skyDay || skyFallback;
   for (const tx of [skyT, skyDusk]) if (tx) { tx.wrapS = THREE.ClampToEdgeWrapping; tx.anisotropy = 4; }

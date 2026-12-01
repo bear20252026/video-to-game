@@ -57,12 +57,12 @@
 <body>
 <canvas id="c"></canvas>
 <div class="hud" id="depth">0 m<small>DEPTH</small></div>
-<div class="hud" id="lights"><img src="assets/fx_glow.png" alt=""><b id="lc">0</b><span id="lt">/ 0</span></div>
+<div class="hud" id="lights"><img src="https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/fx_glow.png" alt=""><b id="lc">0</b><span id="lt">/ 0</span></div>
 <div class="hud" id="energy"><i id="ebar"></i></div>
 <div class="hud" id="pulse"></div>
 <div id="banner"><b id="bnA"></b><em id="bnB"></em></div>
 <div id="overlay">
-  <img id="logo" src="assets/logo.png" alt="Deep Lights">
+  <img id="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/logo.png" alt="Deep Lights">
   <div id="ovTitle"></div>
   <div id="ovSub">WAKE THE SLEEPING JELLYFISH WITH YOUR LIGHT<br>FOLLOW THEIR GLOW DOWN THE TRENCH</div>
   <div id="ovGo">LOADING…</div>
@@ -251,10 +251,10 @@ function meshOf(g) {
 const blankTex = new THREE.DataTexture(new Uint8Array([255, 255, 255, 255]), 1, 1); blankTex.needsUpdate = true;
 
 const [gSub, gJelly, gKelp, gRock, tRib, tCaus, tGlow, tBubble, tSpark, tRing] = await Promise.all([
-  loadGLB('assets/sub.glb'), loadGLB('assets/jelly.glb'), loadGLB('assets/kelp.glb'), loadGLB('assets/rock.glb'),
-  loadTex('assets/tex_ribbons.jpg', { wrap: THREE.RepeatWrapping }),
-  loadTex('assets/tex_caustics.jpg', { wrap: THREE.RepeatWrapping, srgb: false }),
-  loadTex('assets/fx_glow.png'), loadTex('assets/fx_bubble.png'), loadTex('assets/fx_spark.png'), loadTex('assets/fx_ring.png'),
+  loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/sub.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/jelly.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/kelp.glb'), loadGLB('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/rock.glb'),
+  loadTex('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/tex_ribbons.jpg', { wrap: THREE.RepeatWrapping }),
+  loadTex('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/tex_caustics.jpg', { wrap: THREE.RepeatWrapping, srgb: false }),
+  loadTex('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/fx_glow.png'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/fx_bubble.png'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/fx_spark.png'), loadTex('https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/fx_ring.png'),
 ]);
 const TEX_RIB = tRib || blankTex, TEX_CAUS = tCaus || blankTex, TEX_GLOW = tGlow || blankTex;
 
@@ -771,7 +771,7 @@ async function initAudio() {
     master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
     musicGain = AC.createGain(); musicGain.gain.value = 0; musicGain.connect(master);
     const load = async (k, u) => { try { const r = await fetch(u); if (!r.ok) return; sounds[k] = await AC.decodeAudioData(await r.arrayBuffer()); } catch (e) { } };
-    await Promise.all([load('music', 'assets/music.mp3'), load('wake', 'assets/sfx_wake.mp3'), load('pulse', 'assets/sfx_pulse.mp3'), load('bump', 'assets/sfx_bump.mp3')]);
+    await Promise.all([load('music', 'https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/music.mp3'), load('wake', 'https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/sfx_wake.mp3'), load('pulse', 'https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/sfx_pulse.mp3'), load('bump', 'https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/game/assets/sfx_bump.mp3')]);
     if (sounds.music) {
       const src = AC.createBufferSource(); src.buffer = sounds.music; src.loop = true; src.connect(musicGain); src.start();
       musicGain.gain.setTargetAtTime(0.55, AC.currentTime, 2.5);
@@ -1308,6 +1308,6 @@ for (let i = 0; i < 3; i++) update(1 / 60);
 loop();
 window.__ready = true;
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/deep-lights/brand/gamepad.js"></script>
 </body>
 </html>

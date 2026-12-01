@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sunward</title>
-<link rel="icon" href="assets/mote.jpg">
+<link rel="icon" href="https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/mote.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap" rel="stylesheet">
@@ -233,23 +233,23 @@ function loadTex(url, { srgb = true, repeat = false, mips = true } = {}) {
   return t;
 }
 const TEX = {
-  sky: loadTex('assets/sky.jpg'),
-  sun: loadTex('assets/sun.jpg'),
-  petal: loadTex('assets/petal.webp'),
-  disc: loadTex('assets/disc.webp'),
-  leaf: loadTex('assets/leaf.webp'),
-  farA: loadTex('assets/farflower_a.webp'),
-  farB: loadTex('assets/farflower_b.webp'),
-  farC: loadTex('assets/farflower_c.webp'),
-  band: loadTex('assets/field_band.webp'),
-  mote: loadTex('assets/mote.jpg'),
-  paper: loadTex('assets/paper.jpg', { srgb: false, repeat: true }),
-  scarf: loadTex('assets/scarf.jpg', { repeat: true }),
-  stem: loadTex('assets/stem.jpg', { repeat: true }),
+  sky: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/sky.jpg'),
+  sun: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/sun.jpg'),
+  petal: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/petal.webp'),
+  disc: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/disc.webp'),
+  leaf: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/leaf.webp'),
+  farA: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/farflower_a.webp'),
+  farB: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/farflower_b.webp'),
+  farC: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/farflower_c.webp'),
+  band: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/field_band.webp'),
+  mote: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/mote.jpg'),
+  paper: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/paper.jpg', { srgb: false, repeat: true }),
+  scarf: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/scarf.jpg', { repeat: true }),
+  stem: loadTex('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/stem.jpg', { repeat: true }),
 };
 TEX.band.wrapS = THREE.RepeatWrapping;
 let childGLTF = null;
-new GLTFLoader(manager).load('assets/child.glb', g => { childGLTF = g; });
+new GLTFLoader(manager).load('https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/child.glb', g => { childGLTF = g; });
 
 // =====================================================================
 // grading pass (tonemap + two-tone grade + paper + vignette + fades)
@@ -1475,7 +1475,7 @@ function renderShadow() {
 // audio (all fal-generated): music bed + sfx through WebAudio
 // =====================================================================
 const AUDIO = { ctx: null, master: null, music: null, buffers: {}, muted: false, wind: null, windGain: null, started: false };
-const SFX_FILES = { music: 'assets/music.mp3', jump: 'assets/sfx_jump.mp3', land: 'assets/sfx_land.mp3', mote: 'assets/sfx_mote.mp3', bloom: 'assets/sfx_bloom.mp3', wind: 'assets/sfx_wind.mp3', whoosh: 'assets/sfx_whoosh.mp3' };
+const SFX_FILES = { music: 'https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/music.mp3', jump: 'https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/sfx_jump.mp3', land: 'https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/sfx_land.mp3', mote: 'https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/sfx_mote.mp3', bloom: 'https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/sfx_bloom.mp3', wind: 'https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/sfx_wind.mp3', whoosh: 'https://cdn.cloudbear.cloud/v2g/gallery/sunflower-silhouette/game/assets/sfx_whoosh.mp3' };
 function initAudio() {
   if (AUDIO.ctx) return;
   try {

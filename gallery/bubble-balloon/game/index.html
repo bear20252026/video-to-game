@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="icon" href="assets/img/icon_bubble.webp">
+<link rel="icon" href="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_bubble.webp">
 <title>Bubble Balloon</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -77,17 +77,17 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 <canvas id="c" tabindex="0"></canvas>
 <div id="flash"></div>
 <div id="hud" class="hidden">
-  <div id="film"><div class="ringbg"></div><div class="ring" id="filmRing"></div><img src="assets/img/icon_bubble.webp" alt=""></div>
-  <div id="track"><div class="rail"><i id="trackFill"></i></div><img class="dot" id="trackDot" src="assets/img/icon_bubble.webp" alt=""><img class="goal" src="assets/img/icon_lighthouse.webp" alt=""></div>
+  <div id="film"><div class="ringbg"></div><div class="ring" id="filmRing"></div><img src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_bubble.webp" alt=""></div>
+  <div id="track"><div class="rail"><i id="trackFill"></i></div><img class="dot" id="trackDot" src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_bubble.webp" alt=""><img class="goal" src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_lighthouse.webp" alt=""></div>
   <div id="counts">
-    <div id="cSpark"><img class="spark" src="assets/img/icon_spark.webp" alt=""><b id="nSpark">0</b></div>
-    <div id="cGull"><img src="assets/img/icon_gull.webp" alt=""><b id="nGull">0</b></div>
+    <div id="cSpark"><img class="spark" src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_spark.webp" alt=""><b id="nSpark">0</b></div>
+    <div id="cGull"><img src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_gull.webp" alt=""><b id="nGull">0</b></div>
   </div>
-  <div id="toast"><img id="toastImg" src="assets/img/icon_gull.webp" alt=""><span id="toastTxt">+1</span></div>
-  <div id="hint"><img src="assets/img/icon_bubble.webp" alt=""><span>Catch the little bubbles, dodge the antennas!</span></div>
+  <div id="toast"><img id="toastImg" src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_gull.webp" alt=""><span id="toastTxt">+1</span></div>
+  <div id="hint"><img src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_bubble.webp" alt=""><span>Catch the little bubbles, dodge the antennas!</span></div>
 </div>
 <div id="title" class="screen hidden">
-  <img class="logo" src="assets/img/logo.webp" alt="Bubble Balloon">
+  <img class="logo" src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/logo.webp" alt="Bubble Balloon">
   <div style="display:flex;flex-direction:column;align-items:center">
     <div class="press">PRESS START</div>
     <div class="keys">Arrows / WASD or stick: lean &nbsp;·&nbsp; Space / A: puff</div>
@@ -97,9 +97,9 @@ canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;outline:non
 <div id="end" class="screen hidden">
   <h1 id="endTitle">POP!</h1>
   <div class="stats">
-    <div><img class="spark" src="assets/img/icon_spark.webp" alt=""><span id="eSpark">0</span></div>
-    <div><img src="assets/img/icon_gull.webp" alt=""><span id="eGull">0</span></div>
-    <div><img src="assets/img/icon_lighthouse.webp" alt=""><span id="eDist">0%</span></div>
+    <div><img class="spark" src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_spark.webp" alt=""><span id="eSpark">0</span></div>
+    <div><img src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_gull.webp" alt=""><span id="eGull">0</span></div>
+    <div><img src="https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_lighthouse.webp" alt=""><span id="eDist">0%</span></div>
   </div>
   <div class="score" id="eScore">SCORE 0</div>
   <div class="press">PRESS START</div>
@@ -342,14 +342,14 @@ scene.add(sun, sun.target);
 // =====================================================================================
 const A = { tex: {}, glb: {}, audio: {} };
 const IMG = {
-  sky: 'assets/img/sky.jpg', far: 'assets/img/far.webp', roof: 'assets/img/roof.jpg', facade: 'assets/img/facade.jpg',
-  plaster: 'assets/img/plaster.jpg', cobble: 'assets/img/cobble.jpg', grass: 'assets/img/grass.jpg', sand: 'assets/img/sand.jpg',
-  water: 'assets/img/water.jpg', film: 'assets/img/film.jpg', spark: 'assets/img/spark.jpg', smoke: 'assets/img/smoke.jpg', ivy: 'assets/img/ivy.webp',
+  sky: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/sky.jpg', far: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/far.webp', roof: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/roof.jpg', facade: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/facade.jpg',
+  plaster: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/plaster.jpg', cobble: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/cobble.jpg', grass: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/grass.jpg', sand: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/sand.jpg',
+  water: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/water.jpg', film: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/film.jpg', spark: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/spark.jpg', smoke: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/smoke.jpg', ivy: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/ivy.webp',
 };
-const GLB = { child: 'assets/models/child.glb', gull: 'assets/models/gull.glb', boat: 'assets/models/boat.glb', lighthouse: 'assets/models/lighthouse.glb', tree: 'assets/models/tree.glb' };
+const GLB = { child: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/models/child.glb', gull: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/models/gull.glb', boat: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/models/boat.glb', lighthouse: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/models/lighthouse.glb', tree: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/models/tree.glb' };
 const SND = {
-  music: 'assets/audio/music.mp3', ambience: 'assets/audio/ambience.mp3', bounce: 'assets/audio/bounce.mp3', pop: 'assets/audio/pop.mp3',
-  collect: 'assets/audio/collect.mp3', puff: 'assets/audio/puff.mp3', gull: 'assets/audio/gull.mp3', win: 'assets/audio/win.mp3', hit: 'assets/audio/hit.mp3',
+  music: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/music.mp3', ambience: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/ambience.mp3', bounce: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/bounce.mp3', pop: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/pop.mp3',
+  collect: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/collect.mp3', puff: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/puff.mp3', gull: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/gull.mp3', win: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/win.mp3', hit: 'https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/audio/hit.mp3',
 };
 let loadDone = 0; const loadTotal = Object.keys(IMG).length + Object.keys(GLB).length + Object.keys(SND).length;
 const tick = () => { loadDone++; $('loadBar').style.width = (100 * loadDone / loadTotal).toFixed(0) + '%'; };
@@ -1833,7 +1833,7 @@ function onPearl(p, pos) {
     P.score += 50;
     if (addFlockGull(Math.random() < 0.5 ? -1 : 1)) {
       Audio.play('gull', { vol: 0.65, rate: 1 });
-      toast('assets/img/icon_gull.webp', '+1');
+      toast('https://cdn.cloudbear.cloud/v2g/gallery/bubble-balloon/game/assets/img/icon_gull.webp', '+1');
     }
   }
   updateHud();

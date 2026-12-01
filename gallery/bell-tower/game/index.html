@@ -87,7 +87,7 @@ import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 const QS = new URLSearchParams(location.search);
 const AUTO = QS.has('auto');                 // skip the title (testing / screenshots)
 const START_LEVEL = Math.min(3, +(QS.get('level') || 0));
-const A = 'assets/';
+const A = 'https://cdn.cloudbear.cloud/v2g/gallery/bell-tower/game/assets/';
 
 // ---------- world layout (measured on the generated images) ----------
 const TIER_W = 20, TIER_H = 17.79;                // storey image 20x20 units, stacked every 17.79
@@ -1341,6 +1341,6 @@ build().then(() => {
 });
 requestAnimationFrame(frame);
 </script>
-<script src="../brand/gamepad.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/bell-tower/brand/gamepad.js"></script>
 </body>
 </html>

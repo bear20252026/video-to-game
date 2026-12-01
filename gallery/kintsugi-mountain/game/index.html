@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kintsugi Mountain</title>
 <link rel="icon" href="data:,">
-<link href="../../../vendor/fonts/g_61caf6b6df.css" rel="stylesheet">
+<link href="https://cdn.cloudbear.cloud/v2g/vendor/fonts/g_61caf6b6df.css" rel="stylesheet">
 <style>
   :root { --ink:#151515; --gold:#b98a2e; }
   html, body { margin:0; height:100%; background:#d8d8da; overflow:hidden; }
@@ -32,8 +32,8 @@
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "../../../vendor/three@0.160.0/build/three.module.js",
-  "three/addons/": "../../../vendor/three@0.160.0/examples/jsm/"
+  "three": "https://cdn.cloudbear.cloud/v2g/vendor/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.cloudbear.cloud/v2g/vendor/three@0.160.0/examples/jsm/"
 } }
 </script>
 </head>
@@ -653,7 +653,7 @@ const Sfx = {
     try { this.ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return; }
     this.master = this.ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(this.ctx.destination);
     await Promise.all(Object.entries(this.files).map(async ([k, f]) => {
-      try { const r = await fetch('assets/audio/' + f); if (!r.ok) return; this.buf[k] = await this.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { }
+      try { const r = await fetch('https://cdn.cloudbear.cloud/v2g/gallery/kintsugi-mountain/game/assets/audio/' + f); if (!r.ok) return; this.buf[k] = await this.ctx.decodeAudioData(await r.arrayBuffer()); } catch (e) { }
     }));
     this.ready = true;
   },
@@ -973,7 +973,7 @@ class Bird {
 // ---------------------------------------------------------------- build world
 let SKY = null;
 async function build() {
-  const A = 'assets/';
+  const A = 'https://cdn.cloudbear.cloud/v2g/gallery/kintsugi-mountain/game/assets/';
   const tex = {};
   const list = {
     sky: 'sky.jpg', peaks: 'peaks_mid.webp', peak4: 'seg4_peak.webp', overhang: 'overhang.webp',
@@ -1740,6 +1740,6 @@ window.__teleport = (x) => { monk.x = x; monk.y = groundAt(x, 99); camState.x = 
 window.__status = () => JSON.stringify({ x: +Game.x.toFixed(1), y: +Game.y.toFixed(1), c: Game.carried, got: Game.collected, st: Game.state, lit: Game.lanternsLit, fps: Game.fps, t: targets.map(t => (t.chunks ? t.chunks.filter(c => c.placed).length : +t.progress.toFixed(2)) + (t.done ? 'D' : '')) });
 window.__targets = () => targets.map(t => ({ type: t.type, done: t.done, placed: t.chunks ? t.chunks.filter(c => c.placed).length : t.progress }));
 </script>
-<script src="../brand/arcade-bridge.js"></script>
+<script src="https://cdn.cloudbear.cloud/v2g/gallery/kintsugi-mountain/brand/arcade-bridge.js"></script>
 </body>
 </html>
