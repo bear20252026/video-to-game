@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kintsugi Mountain</title>
 <link rel="icon" href="data:,">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Shippori+Mincho:wght@400;500&display=swap" rel="stylesheet">
+<link href="../../../vendor/fonts/g_61caf6b6df.css" rel="stylesheet">
 <style>
   :root { --ink:#151515; --gold:#b98a2e; }
   html, body { margin:0; height:100%; background:#d8d8da; overflow:hidden; }
@@ -34,8 +32,8 @@
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "../../../vendor/three@0.160.0/build/three.module.js",
+  "three/addons/": "../../../vendor/three@0.160.0/examples/jsm/"
 } }
 </script>
 </head>
@@ -1742,5 +1740,6 @@ window.__teleport = (x) => { monk.x = x; monk.y = groundAt(x, 99); camState.x = 
 window.__status = () => JSON.stringify({ x: +Game.x.toFixed(1), y: +Game.y.toFixed(1), c: Game.carried, got: Game.collected, st: Game.state, lit: Game.lanternsLit, fps: Game.fps, t: targets.map(t => (t.chunks ? t.chunks.filter(c => c.placed).length : +t.progress.toFixed(2)) + (t.done ? 'D' : '')) });
 window.__targets = () => targets.map(t => ({ type: t.type, done: t.done, placed: t.chunks ? t.chunks.filter(c => c.placed).length : t.progress }));
 </script>
+<script src="../brand/arcade-bridge.js"></script>
 </body>
 </html>

@@ -5,9 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Starlight Train</title>
 <link rel="icon" type="image/png" href="assets/ui/icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link href="../../../vendor/fonts/g_f03aa89691.css" rel="stylesheet">
 <style>
   :root { --ink: #eef3f8; --warm: #ffd68a; --dim: rgba(222, 232, 246, .62); --glass: rgba(9, 16, 28, .38); }
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1220; color: var(--ink);
@@ -87,8 +85,8 @@
 </style>
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
-  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  "three": "../../../vendor/three@0.160.0/build/three.module.js",
+  "three/addons/": "../../../vendor/three@0.160.0/examples/jsm/"
 } }
 </script>
 </head>
@@ -126,5 +124,6 @@
 <div id="soundhint">Click for sound</div>
 
 <script type="module" src="src/main.js"></script>
+<script src="../brand/arcade-bridge.js"></script>
 </body>
 </html>
