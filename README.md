@@ -138,3 +138,9 @@ Videos generated with MiniMax H3 Max and Seedance 2.5 on [fal](https://fal.ai). 
 playtests by Claude Opus 5.5 with fal. Made by [Lovis Odin](https://github.com/lovisdotio).
 
 MIT license.
+
+## Hosting
+
+The HTML/JS shell is served by GitHub Pages. All binary assets — `assets/`, `vendor/`, `brand/` bundles and the gallery posters — live in the Cloudflare R2 bucket `gallery-media` under the `v2g/` prefix, fronted by `https://cdn.cloudbear.cloud/` (CORS `*`, `max-age=31536000`). Pages therefore stays around 1 MB and only carries the shell; nothing is preloaded until you click a card.
+
+To update an asset, upload the new file to R2 and reference it with a new filename (`?v=` does work on the CDN but files are cached for a year at the edge).
