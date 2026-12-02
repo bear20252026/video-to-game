@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { BEND } from './shaders.js';
+import { BEND } from './shaders.js?v=20261202a';
 
 // Instanced sprite batch: billboards (or flat roof decals) driven from the CPU.
 // MODE 0 = texture additive (black background images = glow)

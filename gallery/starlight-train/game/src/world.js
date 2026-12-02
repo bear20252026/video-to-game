@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { U, BEND, NOISE, TERRAIN, PROJECT_BEND, patchBend } from './shaders.js';
-import { terrainH, rng } from './noise.js';
+import { U, BEND, NOISE, TERRAIN, PROJECT_BEND, patchBend } from './shaders.js?v=20261202a';
+import { terrainH, rng } from './noise.js?v=20261202a';
 
 // ---------------------------------------------------------------- sky + painted mountains (camera layers)
 export function createBackdrop(camera, tex) {

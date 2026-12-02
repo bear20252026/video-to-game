@@ -1,18 +1,18 @@
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { U, patchBend, foliageMaterial, rockMaterial } from './shaders.js';
-import { createBackdrop, createTerrain, createTrack, createScenery, createSnowfall } from './world.js';
-import { buildTrain, updateTrain, N_WAGONS } from './train.js';
-import { createSpirit, makePlayerState, stepPlayer, poseSpirit, PH } from './player.js';
-import { Batch } from './fx.js';
-import { makeFx, Stars, Boughs, Wind } from './hazards.js';
-import { Audio } from './audio.js';
-import { Input } from './input.js';
-import { clamp, lerp, damp, rng, terrainH, TERR } from './noise.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=20261202a';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js?v=20261202a';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js?v=20261202a';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js?v=20261202a';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js?v=20261202a';
+import { U, patchBend, foliageMaterial, rockMaterial } from './shaders.js?v=20261202a';
+import { createBackdrop, createTerrain, createTrack, createScenery, createSnowfall } from './world.js?v=20261202a';
+import { buildTrain, updateTrain, N_WAGONS } from './train.js?v=20261202a';
+import { createSpirit, makePlayerState, stepPlayer, poseSpirit, PH } from './player.js?v=20261202a';
+import { Batch } from './fx.js?v=20261202a';
+import { makeFx, Stars, Boughs, Wind } from './hazards.js?v=20261202a';
+import { Audio } from './audio.js?v=20261202a';
+import { Input } from './input.js?v=20261202a';
+import { clamp, lerp, damp, rng, terrainH, TERR } from './noise.js?v=20261202a';
 
 const qs = new URLSearchParams(location.search);
 const OPT = {

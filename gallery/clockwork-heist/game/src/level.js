@@ -1,9 +1,9 @@
 // Gameplay geometry of the clock tower: physics surfaces + their visuals, all driven by LEVEL.
 import * as THREE from 'three';
-import { World } from './physics.js';
-import { LEVEL } from './levelData.js';
-import { gearGeometry, discGeometry } from './gears.js';
-import * as M from './materials.js';
+import { World } from './physics.js?v=20261202a';
+import { LEVEL } from './levelData.js?v=20261202a';
+import { gearGeometry, discGeometry } from './gears.js?v=20261202a';
+import * as M from './materials.js?v=20261202a';
 
 const TAU = Math.PI * 2;
 const PLAY_DEPTH = 2.4; // z-thickness of walkways / floors around the play plane

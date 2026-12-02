@@ -3,7 +3,7 @@
 // the first to reach a near lever holds it while anyone still has to pass,
 // and someone who already passed holds the far lever for the last one.
 import * as THREE from 'three';
-import { BOT_PATH, PUZZLES, LEVEL } from './levelData.js';
+import { BOT_PATH, PUZZLES, LEVEL } from './levelData.js?v=20261202a';
 
 const LEASH = 14;          // max distance ahead of the rearmost human
 const ARRIVE = 0.14;

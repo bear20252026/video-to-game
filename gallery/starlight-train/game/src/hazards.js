@@ -1,8 +1,8 @@
 import * as THREE from 'three';
-import { foliageMaterial } from './shaders.js';
-import { clamp, lerp } from './noise.js';
-import { N_WAGONS } from './train.js';
-import { PH } from './player.js';
+import { foliageMaterial } from './shaders.js?v=20261202a';
+import { clamp, lerp } from './noise.js?v=20261202a';
+import { N_WAGONS } from './train.js?v=20261202a';
+import { PH } from './player.js?v=20261202a';
 
 const WARM = [1.0, 0.86, 0.55];
 const STAR_SIZE = 1.75;   // falling star sprite (world units), big and golden like the reference

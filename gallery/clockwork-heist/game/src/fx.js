@@ -1,6 +1,6 @@
 // Lightweight particle bursts (landing dust, gem sparkles, lever sparks, respawn poofs, confetti).
 import * as THREE from 'three';
-import { dotTexture } from './materials.js';
+import { dotTexture } from './materials.js?v=20261202a';
 
 const N = 900;
 

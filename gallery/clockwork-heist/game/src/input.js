@@ -1,5 +1,5 @@
 // Keyboard (4 local schemes) + gamepads.
-import { KEY_SCHEMES } from './config.js';
+import { KEY_SCHEMES } from './config.js?v=20261202a';
 
 const down = new Set();
 const pressedEdge = new Set();

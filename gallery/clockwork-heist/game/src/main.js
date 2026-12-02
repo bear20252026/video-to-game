@@ -1,24 +1,24 @@
 // CLOCKWORK HEIST — four hooded thieves, one giant clock tower.
 // Entry point: renderer, post-processing, game states, players, camera.
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
-import { loadAssets } from './assets.js';
-import { initMaterials } from './materials.js';
-import { Level } from './level.js';
-import { Decor } from './decor.js';
-import { Thief } from './thief.js';
-import { Bot } from './bots.js';
-import { Sound } from './audio.js';
-import { Fx } from './fx.js';
-import { Hud } from './hud.js';
-import { stepBody } from './physics.js';
-import { PHYS, PLAYER_COLORS, KEY_SCHEMES, CAMERA, HEIST_MINUTES } from './config.js';
-import { Controller, endFrame, keyPressed, padIndices } from './input.js';
-import { LEVEL } from './levelData.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js?v=20261202a';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js?v=20261202a';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js?v=20261202a';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js?v=20261202a';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js?v=20261202a';
+import { loadAssets } from './assets.js?v=20261202a';
+import { initMaterials } from './materials.js?v=20261202a';
+import { Level } from './level.js?v=20261202a';
+import { Decor } from './decor.js?v=20261202a';
+import { Thief } from './thief.js?v=20261202a';
+import { Bot } from './bots.js?v=20261202a';
+import { Sound } from './audio.js?v=20261202a';
+import { Fx } from './fx.js?v=20261202a';
+import { Hud } from './hud.js?v=20261202a';
+import { stepBody } from './physics.js?v=20261202a';
+import { PHYS, PLAYER_COLORS, KEY_SCHEMES, CAMERA, HEIST_MINUTES } from './config.js?v=20261202a';
+import { Controller, endFrame, keyPressed, padIndices } from './input.js?v=20261202a';
+import { LEVEL } from './levelData.js?v=20261202a';
 
 const Q = new URLSearchParams(location.search);
 const DEBUG = {

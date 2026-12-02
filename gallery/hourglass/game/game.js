@@ -1,12 +1,12 @@
 // HOURGLASS — a tiny wanderer climbs the falling time.
 // Three.js r160. Every texture, sprite, model, music and sound in assets/ was generated with fal.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=20261202a';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js?v=20261202a';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js?v=20261202a';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js?v=20261202a';
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js?v=20261202a';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js?v=20261202a';
 
 const $ = (id) => document.getElementById(id);
 const errBox = $('err');

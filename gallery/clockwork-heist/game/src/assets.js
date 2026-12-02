@@ -1,6 +1,6 @@
 // Loads every fal-generated asset (textures, GLB models, audio) with a progress callback.
 import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js?v=20261202a';
 
 const TEX = {
   brass: 'https://cdn.cloudbear.cloud/v2g/gallery/clockwork-heist/game/assets/tex/brass.jpg',

@@ -3,7 +3,7 @@
 //   box    {x0,x1,y0,y1,vx,vy}  solid on every side (floors, walls, gates)
 //   oneway {x0,x1,y,vx,vy}      land from above only (stone slabs, flat gears, pendulum bobs, bridges)
 //   circle {cx,cy,r,omega}      walkable top arc of a rotating vertical gear; carries the rider
-import { PHYS } from './config.js';
+import { PHYS } from './config.js?v=20261202a';
 
 export class World {
   constructor() {

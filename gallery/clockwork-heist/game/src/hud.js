@@ -1,7 +1,7 @@
 // Minimal DOM overlay: title slots, player pips (gems / lever held), heist clock, end banner,
 // plus small world-anchored tags (who is who, and a "hold" prompt next to a free lever).
 import * as THREE from 'three';
-import { PLAYER_COLORS, KEY_SCHEMES, HEIST_MINUTES } from './config.js';
+import { PLAYER_COLORS, KEY_SCHEMES, HEIST_MINUTES } from './config.js?v=20261202a';
 
 const _p = new THREE.Vector3();
 function keyName(code) {

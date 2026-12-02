@@ -1,6 +1,6 @@
 import * as THREE from 'three';
-import { patchBend } from './shaders.js';
-import { clamp, lerp } from './noise.js';
+import { patchBend } from './shaders.js?v=20261202a';
+import { clamp, lerp } from './noise.js?v=20261202a';
 
 export const PH = {
   RUN: 5.7, AIR: 6.1, LAT: 0.78, ACC_G: 40, ACC_A: 17, G: 28, JUMP: 10.4, GLIDE_VY: -2.0,

@@ -29736,7 +29736,7 @@ class WebGLRenderer {
 			};
 
 			// OffscreenCanvas does not have setAttribute, see #22811
-			if ( 'setAttribute' in canvas ) canvas.setAttribute( 'data-engine', `three.js r${REVISION}` );
+			if ( 'setAttribute' in canvas ) canvas.setAttribute( 'data-engine', `three.js?v=20261202a r${REVISION}` );
 
 			// event listeners must be registered before WebGL context is created, see #12753
 			canvas.addEventListener( 'webglcontextlost', onContextLost, false );
@@ -62707,7 +62707,7 @@ return {  };
 
 ## Three.js r170（0.170.0）
 
-`three.module.js` 提供三维渲染器。项目随包保留该版本的源代码，并将它编入离线 HTML。`FXAAShader.js` 取自同一版 Three.js 的示例目录。原着色器注明，FXAA 算法来自 NVIDIA，C# 实现由 Jasper Flick 编写，GLSL 移植由 Dave Hoskins 完成。两份文件均保留上游署名。[库与版本](https://github.com/mrdoob/three.js/tree/r170) · [FXAA 源文件](https://github.com/mrdoob/three.js/blob/r170/examples/jsm/shaders/FXAAShader.js) · [该版本的许可证](https://github.com/mrdoob/three.js/blob/r170/LICENSE)
+`three.module.js?v=20261202a` 提供三维渲染器。项目随包保留该版本的源代码，并将它编入离线 HTML。`FXAAShader.js?v=20261202a` 取自同一版 Three.js 的示例目录。原着色器注明，FXAA 算法来自 NVIDIA，C# 实现由 Jasper Flick 编写，GLSL 移植由 Dave Hoskins 完成。两份文件均保留上游署名。[库与版本](https://github.com/mrdoob/three.js/tree/r170) · [FXAA 源文件](https://github.com/mrdoob/three.js/blob/r170/examples/jsm/shaders/FXAAShader.js) · [该版本的许可证](https://github.com/mrdoob/three.js/blob/r170/LICENSE)
 
 ```text
 The MIT License

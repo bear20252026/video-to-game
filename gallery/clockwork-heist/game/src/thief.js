@@ -1,9 +1,9 @@
 // A hooded thief: fal-generated rigged GLB (Meshy rig + animation clips),
 // tinted per player, with a verlet-simulated cape billowing behind it.
 import * as THREE from 'three';
-import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
-import { Body } from './physics.js';
-import { PHYS } from './config.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js?v=20261202a';
+import { Body } from './physics.js?v=20261202a';
+import { PHYS } from './config.js?v=20261202a';
 
 const TARGET_HEIGHT = 1.22;
 let protoInfo = null; // shared prepared clips + scale

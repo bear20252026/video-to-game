@@ -1,9 +1,9 @@
 // Scenery: far backplate, the giant clock, galleries, background/foreground gears,
 // light shafts and drifting dust. Nothing here collides; it only sells the tower.
 import * as THREE from 'three';
-import { LEVEL } from './levelData.js';
-import { gearGeometry } from './gears.js';
-import * as M from './materials.js';
+import { LEVEL } from './levelData.js?v=20261202a';
+import { gearGeometry } from './gears.js?v=20261202a';
+import * as M from './materials.js?v=20261202a';
 
 const TAU = Math.PI * 2;
 

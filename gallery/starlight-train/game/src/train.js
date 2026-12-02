@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { U, BEND, patchBend } from './shaders.js';
+import { U, BEND, patchBend } from './shaders.js?v=20261202a';
 
 export const N_WAGONS = 6;
 export const WAGON_LEN = 12.0;

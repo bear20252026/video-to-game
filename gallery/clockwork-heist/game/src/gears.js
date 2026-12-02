@@ -1,7 +1,7 @@
 // Procedural gear geometry (shape only). All surface detail comes from the
 // fal-generated brass material (https://cdn.cloudbear.cloud/v2g/gallery/clockwork-heist/game/assets/tex/brass.jpg).
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js?v=20261202a';
 
 const cache = new Map();
 
