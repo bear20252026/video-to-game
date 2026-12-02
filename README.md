@@ -144,3 +144,11 @@ MIT license.
 The HTML/JS shell is served by GitHub Pages. All binary assets — `assets/`, `vendor/`, `brand/` bundles and the gallery posters — live in the Cloudflare R2 bucket `gallery-media` under the `v2g/` prefix, fronted by `https://cdn.cloudbear.cloud/` (CORS `*`, `max-age=31536000`). Pages therefore stays around 1 MB and only carries the shell; nothing is preloaded until you click a card.
 
 To update an asset, upload the new file to R2 and reference it with a new filename (`?v=` does work on the CDN but files are cached for a year at the edge).
+
+## Mobile
+
+Every game page loads `gallery/mobile/v2g-touch.js` with a `data-keys` list. On touch devices it renders an on-screen pad (d-pad, A = Space, B = Enter, plus restart / pause / sound chips) and translates taps into the synthetic `KeyboardEvent`s the games already listen for, so no game logic is patched. Desktop browsers are untouched (`pointer: coarse` gate; add `?touch=1` to preview on desktop).
+
+Portrait gets a "tap for fullscreen" pill; landscape is the intended orientation.
+
+The 32 gallery posters are served from `gallery/<slug>/poster.webp` on the same origin as the page (they used to come from the R2 CDN, which is slow from mainland China). They stay `loading="lazy"`, so the first screen fetches ~10 of them, not all 32.
