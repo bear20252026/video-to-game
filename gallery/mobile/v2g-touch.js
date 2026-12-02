@@ -178,6 +178,49 @@
       fadePill();
     });
 
+    // Drag-to-look for games whose camera only reads mousemove / movementX.
+    if (cfg.look) {
+      var cv = document.querySelector('canvas') || document.body;
+      var tracking = false, lx = 0, ly = 0;
+
+      function mouse(type, x, y, dx, dy) {
+        var ev;
+        try {
+          ev = new MouseEvent(type, {
+            clientX: x, clientY: y, bubbles: true, cancelable: true, button: 0,
+            buttons: type === 'mouseup' ? 0 : 1
+          });
+        } catch (err) { return; }
+        try {
+          Object.defineProperty(ev, 'movementX', { get: function () { return dx; } });
+          Object.defineProperty(ev, 'movementY', { get: function () { return dy; } });
+        } catch (err) {}
+        cv.dispatchEvent(ev);
+      }
+
+      document.addEventListener('pointerdown', function (e) {
+        if (e.target && e.target.closest && (e.target.closest('.v2gt b') || e.target.closest('.v2gt .pill'))) return;
+        tracking = true; lx = e.clientX; ly = e.clientY;
+        mouse('mousedown', e.clientX, e.clientY, 0, 0);
+      }, true);
+
+      document.addEventListener('pointermove', function (e) {
+        if (!tracking) return;
+        var dx = e.clientX - lx, dy = e.clientY - ly;
+        lx = e.clientX; ly = e.clientY;
+        if (!dx && !dy) return;
+        mouse('mousemove', e.clientX, e.clientY, dx, dy);
+      }, true);
+
+      function stopLook(e) {
+        if (!tracking) return;
+        tracking = false;
+        mouse('mouseup', e.clientX || lx, e.clientY || ly, 0, 0);
+      }
+      document.addEventListener('pointerup', stopLook, true);
+      document.addEventListener('pointercancel', stopLook, true);
+    }
+
     if (window.innerHeight > window.innerWidth) {
       pill.textContent = '\u70B9\u6B64\u5168\u5C4F \u00B7 \u6A2A\u5C4F\u66F4\u597D\u73A9';
       pill.classList.remove('off');

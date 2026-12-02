@@ -2254,6 +2254,6 @@ Promise.all(loads).then(() => {
     sim: sec => { const n = Math.round(sec * 30); for (let i = 0; i < n; i++) update(1 / 30); return { t: G.playT.toFixed(1), s0: ships[0].pos.toArray().map(v => v.toFixed(1)).join(','), s1: ships[1].pos.toArray().map(v => v.toFixed(1)).join(','), ai: ships.map(s => s.ai), b: rope.basket.toArray().map(v => v.toFixed(1)).join(','), hull: G.hull, state: G.state }; } };
 });
 </script>
-<script src="../../mobile/v2g-touch.js?v=20261202b" data-keys="arrows" defer></script>
+<script src="../../mobile/v2g-touch.js?v=20261202c" data-keys="arrows" defer></script>
 </body>
 </html>
